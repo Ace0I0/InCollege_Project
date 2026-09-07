@@ -1,0 +1,10 @@
+CEN4020 - Team Kansas
+Epic #1: Log In, Part 1
+
+Week 1 Roles
+
+Rafael Velecela - Scrum Master
+Adil Vellappillil Biju - Developer #1
+Shubhi Verma - Developer #2
+Elyssa Waite-Ulett - Tester #1
+Benjamin Walker - Tester #2
