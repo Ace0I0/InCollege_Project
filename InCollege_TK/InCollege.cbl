@@ -88,8 +88,6 @@
                            PERFORM LOGIN-USER
                        WHEN "2"
                            PERFORM CREATE-ACCOUNT
-                       WHEN "3"
-                           MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
                                TO OUTPUT-MESSAGE
@@ -181,8 +179,6 @@
            MOVE "Log In" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            MOVE "Create New Account" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           MOVE "Logout" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            MOVE "Enter your choice:" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT.
@@ -321,45 +317,72 @@
 
        LOGIN-USER.
            MOVE "N" TO LOGIN-OK
+
            PERFORM UNTIL LOGIN-OK = "Y" OR PROGRAM-DONE = "Y"
-               MOVE "Please enter your username:" TO OUTPUT-MESSAGE
+               MOVE "Please enter your username:"
+                   TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
+
                PERFORM READ-NEXT-INPUT
+
                IF PROGRAM-DONE = "Y"
                    CONTINUE
                ELSE
                    MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
                        TO WS-USERNAME
-                   MOVE "Please enter your password:" TO OUTPUT-MESSAGE
+
+                   MOVE "Please enter your password:"
+                       TO OUTPUT-MESSAGE
                    PERFORM WRITE-OUTPUT
+
                    PERFORM READ-NEXT-INPUT
+
                    IF PROGRAM-DONE = "Y"
                        CONTINUE
                    ELSE
-                       MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
-                           TO WS-PASSWORD
+                       MOVE FUNCTION LENGTH(
+                           FUNCTION TRIM(INPUT-LINE TRAILING))
+                           TO PASS-LEN
+
+                       IF PASS-LEN > 12
+                           MOVE SPACES TO WS-PASSWORD
+                       ELSE
+                           MOVE FUNCTION TRIM(
+                               INPUT-LINE TRAILING)
+                               TO WS-PASSWORD
+                       END-IF
+
                        PERFORM CHECK-CREDENTIALS
+
                        IF LOGIN-OK = "Y"
-                           MOVE "You have successfully logged in."
+                           MOVE
+                               "You have successfully logged in."
                                TO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
+
                            MOVE SPACES TO OUTPUT-MESSAGE
                            STRING
-                               "Welcome, " DELIMITED BY SIZE
-                               FUNCTION TRIM(WS-USERNAME TRAILING)
-                               DELIMITED BY SIZE
-                               "!" DELIMITED BY SIZE
+                               "Welcome, "
+                                   DELIMITED BY SIZE
+                               FUNCTION TRIM(
+                                   WS-USERNAME TRAILING)
+                                   DELIMITED BY SIZE
+                               "!"
+                                   DELIMITED BY SIZE
                                INTO OUTPUT-MESSAGE
+                           END-STRING
                            PERFORM WRITE-OUTPUT
+
                            PERFORM LOGGED-IN-MENU
                        ELSE
-                           MOVE "Incorrect username/password, "
-                               TO OUTPUT-MESSAGE
+                           MOVE SPACES TO OUTPUT-MESSAGE
                            STRING
                                "Incorrect username/password, "
+                                   DELIMITED BY SIZE
                                "please try again"
-                               DELIMITED BY SIZE
+                                   DELIMITED BY SIZE
                                INTO OUTPUT-MESSAGE
+                           END-STRING
                            PERFORM WRITE-OUTPUT
                        END-IF
                    END-IF
@@ -385,6 +408,8 @@
                MOVE "2. Find someone you know" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "3. Learn a new skill" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "4. Logout" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
@@ -413,6 +438,8 @@
                            PERFORM WRITE-OUTPUT
                        WHEN "3"
                            PERFORM SKILLS-MENU
+                       WHEN "4"
+                           MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
                                TO OUTPUT-MESSAGE
@@ -425,15 +452,15 @@
            PERFORM UNTIL PROGRAM-DONE = "Y" OR MENU-CHOICE = "6"
                MOVE "Learn a New Skill:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "Skill 1" TO OUTPUT-MESSAGE
+               MOVE "Python Programming" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "Skill 2" TO OUTPUT-MESSAGE
+               MOVE "Resume Writing" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "Skill 3" TO OUTPUT-MESSAGE
+               MOVE "Interview Preparation" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "Skill 4" TO OUTPUT-MESSAGE
+               MOVE "Public Speaking" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "Skill 5" TO OUTPUT-MESSAGE
+               MOVE "Time Management" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Go Back" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
