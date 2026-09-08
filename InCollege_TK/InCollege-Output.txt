@@ -1,0 +1,135 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+2
+Please enter your username:
+alice
+Please enter your password:
+Short1!
+Password must be 8-12 characters.
+Please enter your password:
+noshift1!
+Password must contain a capital letter.
+Please enter your password:
+Alice123
+Password must contain a special character.
+Please enter your password:
+Alice123!
+Account created successfully.
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+2
+Please enter your username:
+alice
+Username already exists, please try another.
+Please enter your username:
+bob
+Please enter your password:
+Bobpass1@
+Account created successfully.
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+2
+Please enter your username:
+carol
+Please enter your password:
+Carol99#
+Account created successfully.
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+2
+Please enter your username:
+dave
+Please enter your password:
+DavePass1$
+Account created successfully.
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+2
+Please enter your username:
+erin
+Please enter your password:
+ErinPass1^
+Account created successfully.
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+2
+All permitted accounts have been created, please come back later
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+3. Logout
+Enter your choice:
+1
+Please enter your username:
+nosuch
+Please enter your password:
+badpass
+Incorrect username/password, please try again
+Please enter your username:
+alice
+Please enter your password:
+wrongpass
+Incorrect username/password, please try again
+Please enter your username:
+alice
+Please enter your password:
+Alice123!
+You have successfully logged in
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+Enter your choice:
+1
+under construction
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+Enter your choice:
+2
+under construction
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+Enter your choice:
+3
+Learn a New Skill
+1. COBOL Programming
+2. Python Programming
+3. Data Analysis
+4. Public Speaking
+5. Time Management
+6. Go Back
+Enter your choice:
+1
+under construction
+Learn a New Skill
+1. COBOL Programming
+2. Python Programming
+3. Data Analysis
+4. Public Speaking
+5. Time Management
+6. Go Back
+Enter your choice:
+6
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+Enter your choice:
