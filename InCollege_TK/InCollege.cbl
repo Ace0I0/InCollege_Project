@@ -98,6 +98,8 @@
                END-IF
            END-PERFORM
 
+           MOVE "--- END_OF_PROGRAM_EXECUTION ---" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
            PERFORM SAVE-ACCOUNTS
            PERFORM CLOSE-INPUT-FILE
            PERFORM CLOSE-OUTPUT-FILE
@@ -176,11 +178,11 @@
        SHOW-WELCOME-MENU.
            MOVE "Welcome to InCollege!" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "1. Log In" TO OUTPUT-MESSAGE
+           MOVE "Log In" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "2. Create New Account" TO OUTPUT-MESSAGE
+           MOVE "Create New Account" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "3. Logout" TO OUTPUT-MESSAGE
+           MOVE "Logout" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            MOVE "Enter your choice:" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT.
@@ -338,8 +340,16 @@
                            TO WS-PASSWORD
                        PERFORM CHECK-CREDENTIALS
                        IF LOGIN-OK = "Y"
-                           MOVE "You have successfully logged in"
+                           MOVE "You have successfully logged in."
                                TO OUTPUT-MESSAGE
+                           PERFORM WRITE-OUTPUT
+                           MOVE SPACES TO OUTPUT-MESSAGE
+                           STRING
+                               "Welcome, " DELIMITED BY SIZE
+                               FUNCTION TRIM(WS-USERNAME TRAILING)
+                               DELIMITED BY SIZE
+                               "!" DELIMITED BY SIZE
+                               INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                            PERFORM LOGGED-IN-MENU
                        ELSE
@@ -386,10 +396,20 @@
                        TO MENU-CHOICE
                    EVALUATE MENU-CHOICE
                        WHEN "1"
-                           MOVE "under construction" TO OUTPUT-MESSAGE
+                           MOVE SPACES TO OUTPUT-MESSAGE
+                           STRING
+                               "Job search/internship is "
+                               "under construction."
+                               DELIMITED BY SIZE
+                               INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "2"
-                           MOVE "under construction" TO OUTPUT-MESSAGE
+                           MOVE SPACES TO OUTPUT-MESSAGE
+                           STRING
+                               "Find someone you know is "
+                               "under construction."
+                               DELIMITED BY SIZE
+                               INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "3"
                            PERFORM SKILLS-MENU
@@ -403,19 +423,19 @@
 
        SKILLS-MENU.
            PERFORM UNTIL PROGRAM-DONE = "Y" OR MENU-CHOICE = "6"
-               MOVE "Learn a New Skill" TO OUTPUT-MESSAGE
+               MOVE "Learn a New Skill:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "1. COBOL Programming" TO OUTPUT-MESSAGE
+               MOVE "Skill 1" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "2. Python Programming" TO OUTPUT-MESSAGE
+               MOVE "Skill 2" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "3. Data Analysis" TO OUTPUT-MESSAGE
+               MOVE "Skill 3" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "4. Public Speaking" TO OUTPUT-MESSAGE
+               MOVE "Skill 4" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "5. Time Management" TO OUTPUT-MESSAGE
+               MOVE "Skill 5" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "6. Go Back" TO OUTPUT-MESSAGE
+               MOVE "Go Back" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
@@ -431,7 +451,8 @@
                        WHEN "3"
                        WHEN "4"
                        WHEN "5"
-                           MOVE "under construction" TO OUTPUT-MESSAGE
+                           MOVE "This skill is under construction."
+                               TO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "6"
                            CONTINUE
