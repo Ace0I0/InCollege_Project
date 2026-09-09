@@ -1,0 +1,18 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+Please enter your username:
+EdgeTest3
+Please enter your password:
+Tes1!Aa
+Password must be 8-12 characters.
+Please enter your password:
+Testing1!
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+--- END_OF_PROGRAM_EXECUTION ---
