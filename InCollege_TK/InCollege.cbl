@@ -23,7 +23,7 @@
 
            SELECT PROFILE-FILE
                ASSIGN TO DYNAMIC WS-PROFILE-FILENAME
-               ORGANIZATION IS LINE SEQUENTIAL
+               ORGANIZATION IS SEQUENTIAL
                FILE STATUS IS PROFILE-FILE-STATUS.
 
        DATA DIVISION.
@@ -41,7 +41,7 @@
            05  ACC-PASSWORD         PIC X(12).
 
        FD  PROFILE-FILE.
-       01  PROFILE-RECORD           PIC X(200).
+       01  PROFILE-RECORD           PIC X.
 
        WORKING-STORAGE SECTION.
 
@@ -60,6 +60,8 @@
        01  OUTPUT-MESSAGE           PIC X(80).
        01  INPUT-LINE               PIC X(80).
        01  MENU-CHOICE              PIC X(20).
+       01  PROFILE-CHOICE           PIC X(20).
+       01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
        01  WS-PASSWORD              PIC X(12).
@@ -249,19 +251,16 @@
        CREATE-PROFILE-FILE.
            CALL "CBL_CREATE_DIR" USING Z"Profiles"
                RETURNING OMITTED
-           MOVE SPACES TO WS-PROFILE-FILENAME
-           STRING "Profiles/"
-               FUNCTION TRIM(WS-USERNAME TRAILING)
-               ".dat" DELIMITED BY SIZE
-               INTO WS-PROFILE-FILENAME
-           END-STRING
+           PERFORM SET-PROFILE-FILENAME
            OPEN OUTPUT PROFILE-FILE
            IF PROFILE-FILE-STATUS = "00"
                CLOSE PROFILE-FILE
-           ELSE
-               MOVE "Error creating profile file." TO OUTPUT-MESSAGE
-               PERFORM WRITE-OUTPUT
            END-IF.
+
+       SET-PROFILE-FILENAME.
+           MOVE FUNCTION CONCATENATE("Profiles/"
+               FUNCTION TRIM(WS-USERNAME TRAILING) ".dat")
+               TO WS-PROFILE-FILENAME.
 
        PROMPT-NEW-USERNAME.
            MOVE "Please enter your username:" TO OUTPUT-MESSAGE
@@ -434,13 +433,22 @@
 
        LOGGED-IN-MENU.
            PERFORM UNTIL PROGRAM-DONE = "Y"
+               PERFORM CHECK-PROFILE
                MOVE "1. Search for a job" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "2. Find someone you know" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "3. Learn a new skill" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "4. Logout" TO OUTPUT-MESSAGE
+               IF PROFILE-STATE = "Y"
+                   MOVE "4. View My Profile" TO OUTPUT-MESSAGE
+                   PERFORM WRITE-OUTPUT
+                   MOVE "5. Edit My Profile" TO OUTPUT-MESSAGE
+               ELSE
+                   MOVE "4. Create My Profile" TO OUTPUT-MESSAGE
+               END-IF
+               PERFORM WRITE-OUTPUT
+               MOVE "6. Logout" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
@@ -470,6 +478,14 @@
                        WHEN "3"
                            PERFORM SKILLS-MENU
                        WHEN "4"
+                           IF PROFILE-STATE = "Y"
+                               PERFORM VIEW-PROFILE
+                           ELSE
+                               PERFORM CREATE-PROFILE
+                           END-IF
+                       WHEN "5"
+                           PERFORM EDIT-PROFILE
+                       WHEN "6"
                            MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
@@ -478,6 +494,86 @@
                    END-EVALUATE
                END-IF
            END-PERFORM.
+
+       CHECK-PROFILE.
+           MOVE "N" TO PROFILE-STATE
+           PERFORM SET-PROFILE-FILENAME
+           OPEN INPUT PROFILE-FILE
+           IF PROFILE-FILE-STATUS = "00"
+               PERFORM UNTIL PROFILE-FILE-STATUS NOT = "00"
+                   OR PROFILE-STATE = "Y"
+                   READ PROFILE-FILE
+                   INSPECT PROFILE-RECORD
+                       CONVERTING X"090A0D" TO "   "
+                   IF PROFILE-FILE-STATUS = "00"
+                       AND PROFILE-RECORD NOT = SPACE
+                       MOVE "Y" TO PROFILE-STATE
+                   END-IF
+               END-PERFORM
+               CLOSE PROFILE-FILE
+           END-IF.
+
+       VIEW-PROFILE.
+           PERFORM SHOW-PROFILE.
+
+       CREATE-PROFILE.
+           MOVE "Profile creation is under construction."
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT.
+
+       EDIT-PROFILE.
+           IF PROFILE-STATE = "Y"
+               MOVE "Profile editing is under construction."
+                   TO OUTPUT-MESSAGE
+           ELSE
+               MOVE "Please create your profile first."
+                   TO OUTPUT-MESSAGE
+           END-IF
+           PERFORM WRITE-OUTPUT.
+
+       SHOW-PROFILE.
+      * Keep values blank until profile data capture is implemented.
+           MOVE "------------- My Profile -------------"
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Username:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Name:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "University:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Major:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Graduation Year:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "About Me:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "Experience:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "1." TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Company:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Dates:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "Description:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "Education:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "1. Degree:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "   University:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE "   Years Attended:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "---" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT.
 
        SKILLS-MENU.
            PERFORM UNTIL PROGRAM-DONE = "Y" OR MENU-CHOICE = "6"

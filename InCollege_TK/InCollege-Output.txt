@@ -4,7 +4,7 @@ Create New Account
 Enter your choice:
 2
 Please enter your username:
-TestUser2
+TestUser4
 Please enter your password:
 Passw0rd!
 Account created successfully.
@@ -14,29 +14,32 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-TestUser2
+TestUser4
 Please enter your password:
 Passw0rd!
 You have successfully logged in.
-Welcome, TestUser2!
+Welcome, TestUser4!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Logout
+4. Create My Profile
+6. Logout
 Enter your choice:
 1
 Job search/internship is under construction.
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Logout
+4. Create My Profile
+6. Logout
 Enter your choice:
 2
 Find someone you know is under construction.
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Logout
+4. Create My Profile
+6. Logout
 Enter your choice:
 3
 Learn a New Skill:
@@ -57,11 +60,60 @@ Public Speaking
 Time Management
 Go Back
 Enter your choice:
+2
+This skill is under construction.
+Learn a New Skill:
+Python Programming
+Resume Writing
+Interview Preparation
+Public Speaking
+Time Management
+Go Back
+Enter your choice:
+3
+This skill is under construction.
+Learn a New Skill:
+Python Programming
+Resume Writing
+Interview Preparation
+Public Speaking
+Time Management
+Go Back
+Enter your choice:
+4
+This skill is under construction.
+Learn a New Skill:
+Python Programming
+Resume Writing
+Interview Preparation
+Public Speaking
+Time Management
+Go Back
+Enter your choice:
+5
+This skill is under construction.
+Learn a New Skill:
+Python Programming
+Resume Writing
+Interview Preparation
+Public Speaking
+Time Management
+Go Back
+Enter your choice:
 6
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Logout
+4. Create My Profile
+6. Logout
 Enter your choice:
 4
+Profile creation is under construction.
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. Logout
+Enter your choice:
+6
 --- END_OF_PROGRAM_EXECUTION ---
