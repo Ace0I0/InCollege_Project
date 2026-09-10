@@ -5,6 +5,7 @@
        INPUT-OUTPUT SECTION.
        FILE-CONTROL.
 
+      * File control statements for input, output, and account files
            SELECT INPUT-FILE
                ASSIGN TO "InCollege-Input.txt"
                ORGANIZATION IS LINE SEQUENTIAL
@@ -20,6 +21,11 @@
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS ACCOUNT-FILE-STATUS.
 
+           SELECT PROFILE-FILE
+               ASSIGN TO DYNAMIC WS-PROFILE-FILENAME
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS PROFILE-FILE-STATUS.
+
        DATA DIVISION.
        FILE SECTION.
 
@@ -34,11 +40,16 @@
            05  ACC-USERNAME         PIC X(20).
            05  ACC-PASSWORD         PIC X(12).
 
+       FD  PROFILE-FILE.
+       01  PROFILE-RECORD           PIC X(200).
+
        WORKING-STORAGE SECTION.
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
        01  ACCOUNT-FILE-STATUS      PIC XX.
+       01  PROFILE-FILE-STATUS      PIC XX.
+       01  WS-PROFILE-FILENAME      PIC X(128).
 
        01  PROGRAM-DONE             PIC X VALUE "N".
        01  LOGIN-OK                 PIC X VALUE "N".
@@ -220,6 +231,9 @@
                                    MOVE WS-PASSWORD
                                        TO T-PASSWORD(ACCOUNT-COUNT)
                                    PERFORM SAVE-ACCOUNTS
+                                   IF ACCOUNT-FILE-STATUS = "00"
+                                       PERFORM CREATE-PROFILE-FILE
+                                   END-IF
                                    MOVE
                                        "Account created successfully."
                                        TO OUTPUT-MESSAGE
@@ -230,6 +244,23 @@
                        END-IF
                    END-IF
                END-PERFORM
+           END-IF.
+
+       CREATE-PROFILE-FILE.
+           CALL "CBL_CREATE_DIR" USING Z"Profiles"
+               RETURNING OMITTED
+           MOVE SPACES TO WS-PROFILE-FILENAME
+           STRING "Profiles/"
+               FUNCTION TRIM(WS-USERNAME TRAILING)
+               ".dat" DELIMITED BY SIZE
+               INTO WS-PROFILE-FILENAME
+           END-STRING
+           OPEN OUTPUT PROFILE-FILE
+           IF PROFILE-FILE-STATUS = "00"
+               CLOSE PROFILE-FILE
+           ELSE
+               MOVE "Error creating profile file." TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
            END-IF.
 
        PROMPT-NEW-USERNAME.

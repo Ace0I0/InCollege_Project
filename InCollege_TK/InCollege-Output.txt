@@ -4,7 +4,7 @@ Create New Account
 Enter your choice:
 2
 Please enter your username:
-TestUser
+TestUser2
 Please enter your password:
 Passw0rd!
 Account created successfully.
@@ -14,11 +14,11 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-TestUser
+TestUser2
 Please enter your password:
 Passw0rd!
 You have successfully logged in.
-Welcome, TestUser!
+Welcome, TestUser2!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
@@ -63,4 +63,5 @@ Enter your choice:
 3. Learn a new skill
 4. Logout
 Enter your choice:
+4
 --- END_OF_PROGRAM_EXECUTION ---
