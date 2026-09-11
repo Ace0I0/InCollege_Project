@@ -24,10 +24,10 @@
        FILE SECTION.
 
        FD  INPUT-FILE.
-       01  INPUT-RECORD             PIC X(80).
+       01  INPUT-RECORD             PIC X(250).
 
        FD  OUTPUT-FILE.
-       01  OUTPUT-RECORD            PIC X(80).
+       01  OUTPUT-RECORD            PIC X(250).
 
        FD  ACCOUNT-FILE.
        01  ACCOUNT-RECORD.
@@ -46,8 +46,8 @@
        01  USERNAME-TAKEN           PIC X VALUE "N".
        01  PASSWORD-OK              PIC X VALUE "N".
 
-       01  OUTPUT-MESSAGE           PIC X(80).
-       01  INPUT-LINE               PIC X(80).
+       01  OUTPUT-MESSAGE           PIC X(250).
+       01  INPUT-LINE               PIC X(250).
        01  MENU-CHOICE              PIC X(20).
 
        01  WS-USERNAME              PIC X(20).
@@ -67,6 +67,10 @@
        01  HAS-UPPER                PIC 9.
        01  HAS-DIGIT                PIC 9.
        01  HAS-SPECIAL              PIC 9.
+
+       01  WS-ABOUT-ME              PIC X(200).
+       01  ABOUT-ME-LEN             PIC 9(3).
+       01  ABOUT-ME-OK              PIC X VALUE "N".
 
        PROCEDURE DIVISION.
 
@@ -493,3 +497,48 @@
            IF MENU-CHOICE = "6"
                MOVE SPACES TO MENU-CHOICE
            END-IF.
+
+           PROMPT-ABOUT-ME.
+               MOVE "N" TO ABOUT-ME-OK
+    
+               PERFORM UNTIL ABOUT-ME-OK = "Y"
+                   MOVE
+                       "Enter About Me (optional, max 200 chars, "
+                       TO OUTPUT-MESSAGE
+    
+                   STRING
+                       FUNCTION TRIM(OUTPUT-MESSAGE TRAILING)
+                           DELIMITED BY SIZE
+                       "enter blank line to skip):"
+                           DELIMITED BY SIZE
+                       INTO OUTPUT-MESSAGE
+                   END-STRING
+    
+                   PERFORM WRITE-OUTPUT
+                   PERFORM READ-NEXT-INPUT
+    
+                   IF PROGRAM-DONE = "Y"
+                       MOVE "Y" TO ABOUT-ME-OK
+                   ELSE
+                       MOVE FUNCTION LENGTH(
+                           FUNCTION TRIM(INPUT-LINE TRAILING))
+                           TO ABOUT-ME-LEN
+    
+                       IF ABOUT-ME-LEN = 0
+                           MOVE SPACES TO WS-ABOUT-ME
+                           MOVE "Y" TO ABOUT-ME-OK
+                       ELSE
+                           IF ABOUT-ME-LEN <= 200
+                               MOVE FUNCTION TRIM(
+                                   INPUT-LINE TRAILING)
+                                   TO WS-ABOUT-ME
+                               MOVE "Y" TO ABOUT-ME-OK
+                           ELSE
+                               MOVE
+                                   "About Me must be 200 characters or less."
+                                   TO OUTPUT-MESSAGE
+                               PERFORM WRITE-OUTPUT
+                           END-IF
+                       END-IF
+                   END-IF
+               END-PERFORM.
