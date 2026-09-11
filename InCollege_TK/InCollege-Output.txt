@@ -4,105 +4,142 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-TestUser4
+ProfileTest1
 Please enter your password:
-Passw0rd!
+Profile123!
 You have successfully logged in.
-Welcome, TestUser4!
+Welcome, ProfileTest1!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Create My Profile
+4. View My Profile
+5. Edit My Profile
 6. Logout
-Enter your choice:
-1
-Job search/internship is under construction.
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. Create My Profile
-6. Logout
-Enter your choice:
-2
-Find someone you know is under construction.
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. Create My Profile
-6. Logout
-Enter your choice:
-3
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
-Enter your choice:
-1
-This skill is under construction.
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
-Enter your choice:
-2
-This skill is under construction.
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
-Enter your choice:
-3
-This skill is under construction.
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
 Enter your choice:
 4
-This skill is under construction.
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
+------------- My Profile -------------
+Username: ProfileTest1
+Name: John Doe
+University: University of South Florida
+Major: Computer Science
+Graduation Year: 2030
+
+About Me: Software developer focused on building reliable applications.
+
+Experience:
+1. Title: Junior Software Developer
+Company: Example Software
+Dates: 2028-2029
+Description: Built new features and improved automated test coverage.
+
+Education:
+1. Degree: Associate of Science
+   University: Community College
+   Years Attended: 2024-2026
+
+2. Degree: Bachelor of Science
+   University: University of South Florida
+   Years Attended: 2026-2030
+
+---
+
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
 Enter your choice:
 5
-This skill is under construction.
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
-Enter your choice:
-6
+------------- Edit Profile -------------
+Enter First Name:
+John
+Enter Last Name:
+Doe
+Enter University/College:
+University of South Florida
+Enter Major:
+Computer Science
+Enter Graduation Year (2026-2033):
+2030
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+Software developer focused on building reliable applications.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #1 - Title:
+Junior Software Developer
+Experience #1 - Company/Organization:
+Example Software
+Experience #1 - Dates:
+2028-2029
+Description (optional, max 100 chars):
+Built new features and improved automated test coverage.
+Experience: enter ADD or DONE (max 3 entries).
+DONE
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #1 - Degree:
+Associate of Science
+Education #1 - University/College:
+Community College
+Education #1 - Years Attended:
+2024-2026
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #2 - Degree:
+Bachelor of Science
+Education #2 - University/College:
+University of South Florida
+Education #2 - Years Attended:
+2026-2030
+Education: enter ADD or DONE (max 3 entries).
+DONE
+Profile saved successfully.
+Press 2 to return to the main menu:
+2
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Create My Profile
+4. View My Profile
+5. Edit My Profile
 6. Logout
 Enter your choice:
 4
-Profile creation is under construction.
+------------- My Profile -------------
+Username: ProfileTest1
+Name: John Doe
+University: University of South Florida
+Major: Computer Science
+Graduation Year: 2030
+
+About Me: Software developer focused on building reliable applications.
+
+Experience:
+1. Title: Junior Software Developer
+Company: Example Software
+Dates: 2028-2029
+Description: Built new features and improved automated test coverage.
+
+Education:
+1. Degree: Associate of Science
+   University: Community College
+   Years Attended: 2024-2026
+
+2. Degree: Bachelor of Science
+   University: University of South Florida
+   Years Attended: 2026-2030
+
+---
+
+Press 2 to return to the main menu:
+2
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Create My Profile
+4. View My Profile
+5. Edit My Profile
 6. Logout
 Enter your choice:
 6

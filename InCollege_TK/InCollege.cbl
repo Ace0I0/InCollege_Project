@@ -23,17 +23,17 @@
 
            SELECT PROFILE-FILE
                ASSIGN TO DYNAMIC WS-PROFILE-FILENAME
-               ORGANIZATION IS SEQUENTIAL
+               ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS PROFILE-FILE-STATUS.
 
        DATA DIVISION.
        FILE SECTION.
 
        FD  INPUT-FILE.
-       01  INPUT-RECORD             PIC X(80).
+       01  INPUT-RECORD             PIC X(250).
 
        FD  OUTPUT-FILE.
-       01  OUTPUT-RECORD            PIC X(80).
+       01  OUTPUT-RECORD            PIC X(300).
 
        FD  ACCOUNT-FILE.
        01  ACCOUNT-RECORD.
@@ -41,7 +41,7 @@
            05  ACC-PASSWORD         PIC X(12).
 
        FD  PROFILE-FILE.
-       01  PROFILE-RECORD           PIC X.
+       01  PROFILE-RECORD           PIC X(250).
 
        WORKING-STORAGE SECTION.
 
@@ -57,14 +57,14 @@
        01  USERNAME-TAKEN           PIC X VALUE "N".
        01  PASSWORD-OK              PIC X VALUE "N".
 
-       01  OUTPUT-MESSAGE           PIC X(80).
-       01  INPUT-LINE               PIC X(80).
+       01  OUTPUT-MESSAGE           PIC X(300).
+       01  INPUT-LINE               PIC X(250).
        01  MENU-CHOICE              PIC X(20).
        01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
        01  WS-PASSWORD              PIC X(12).
-       01  PASS-WORK                PIC X(80).
+       01  PASS-WORK                PIC X(250).
        01  ONE-CHAR                 PIC X.
 
        01  ACCOUNT-COUNT            PIC 9 VALUE 0.
@@ -74,11 +74,40 @@
                10  T-PASSWORD       PIC X(12).
 
        01  IDX                      PIC 9.
-       01  CHAR-IDX                 PIC 99.
-       01  PASS-LEN                 PIC 99.
+       01  CHAR-IDX                 PIC 9(3).
+       01  PASS-LEN                 PIC 9(3).
        01  HAS-UPPER                PIC 9.
        01  HAS-DIGIT                PIC 9.
        01  HAS-SPECIAL              PIC 9.
+       01  ABOUT-ME-LEN             PIC 9(3).
+       01  ABOUT-ME-OK              PIC X VALUE "N".
+       01  PROFILE-PROMPT           PIC X(80).
+       01  PROFILE-FIELD-LIMIT      PIC 9(3).
+       01  WS-PROFILE-DATA.
+           05  WS-ABOUT-ME              PIC X(200).
+
+           05  WS-FIRST-NAME            PIC X(50).
+           05  WS-LAST-NAME             PIC X(50).
+           05  WS-PROFILE-UNIVERSITY    PIC X(100).
+           05  WS-PROFILE-MAJOR         PIC X(100).
+           05  WS-GRADUATION-YEAR       PIC X(4).
+
+           05  EXPERIENCE-COUNT         PIC 9 VALUE 0.
+
+           05  EXPERIENCE-TABLE.
+               10  EXPERIENCE-ENTRY OCCURS 3 TIMES.
+                   15  EXP-TITLE       PIC X(250).
+                   15  EXP-COMPANY     PIC X(250).
+                   15  EXP-DATES       PIC X(250).
+                   15  EXP-DESCRIPTION PIC X(100).
+
+           05  EDUCATION-COUNT          PIC 9 VALUE 0.
+
+           05  EDUCATION-TABLE.
+               10  EDUCATION-ENTRY OCCURS 3 TIMES.
+                   15  EDU-DEGREE      PIC X(250).
+                   15  EDU-UNIVERSITY  PIC X(250).
+                   15  EDU-YEARS       PIC X(250).
 
        PROCEDURE DIVISION.
 
@@ -513,63 +542,633 @@
            END-IF.
 
        VIEW-PROFILE.
-           PERFORM SHOW-PROFILE.
+           PERFORM LOAD-PROFILE
+           PERFORM SHOW-PROFILE
+           PERFORM PROFILE-RETURN-MENU.
+
+       LOAD-PROFILE.
+           INITIALIZE WS-PROFILE-DATA
+           PERFORM SET-PROFILE-FILENAME
+           OPEN INPUT PROFILE-FILE
+           IF PROFILE-FILE-STATUS NOT = "00"
+               EXIT PARAGRAPH
+           END-IF
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-ABOUT-ME
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-FIRST-NAME
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-LAST-NAME
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-PROFILE-UNIVERSITY
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-PROFILE-MAJOR
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-GRADUATION-YEAR
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO EXPERIENCE-COUNT
+           PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > 3
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EXP-TITLE(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EXP-COMPANY(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EXP-DATES(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EXP-DESCRIPTION(IDX)
+           END-PERFORM
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO EDUCATION-COUNT
+           PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > 3
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EDU-DEGREE(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EDU-UNIVERSITY(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO EDU-YEARS(IDX)
+           END-PERFORM
+           IF PROFILE-FILE-STATUS NOT = "00"
+               INITIALIZE WS-PROFILE-DATA
+           END-IF
+           CLOSE PROFILE-FILE
+           IF EXPERIENCE-COUNT IS NOT NUMERIC
+               OR EDUCATION-COUNT IS NOT NUMERIC
+               INITIALIZE WS-PROFILE-DATA
+           ELSE
+               IF EXPERIENCE-COUNT > 3 OR EDUCATION-COUNT > 3
+                   INITIALIZE WS-PROFILE-DATA
+               END-IF
+           END-IF.
 
        CREATE-PROFILE.
-           MOVE "Profile creation is under construction."
-               TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT.
+           IF PROFILE-STATE = "Y"
+               MOVE "------------- Edit Profile -------------"
+                   TO OUTPUT-MESSAGE
+           ELSE
+               MOVE "------------- Create Profile -------------"
+                   TO OUTPUT-MESSAGE
+           END-IF
+           PERFORM WRITE-OUTPUT
+           INITIALIZE WS-PROFILE-DATA
+           PERFORM PROMPT-PROFILE-NAME
+           MOVE "Enter University/College:" TO PROFILE-PROMPT
+           MOVE 100 TO PROFILE-FIELD-LIMIT
+           PERFORM PROMPT-PROFILE-FIELD
+           MOVE INPUT-LINE TO WS-PROFILE-UNIVERSITY
+           MOVE "Enter Major:" TO PROFILE-PROMPT
+           PERFORM PROMPT-PROFILE-FIELD
+           MOVE INPUT-LINE TO WS-PROFILE-MAJOR
+           PERFORM PROMPT-GRADUATION-YEAR
+           IF PROGRAM-DONE NOT = "Y"
+               PERFORM PROMPT-ABOUT-ME
+               PERFORM PROMPT-EXPERIENCE
+               PERFORM PROMPT-EDUCATION
+           END-IF
+           IF PROGRAM-DONE NOT = "Y"
+               PERFORM SAVE-PROFILE
+               PERFORM PROFILE-RETURN-MENU
+           END-IF.
+
+       PROFILE-RETURN-MENU.
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               MOVE "Press 2 to return to the main menu:"
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF FUNCTION TRIM(INPUT-LINE) = "2"
+                   EXIT PERFORM
+               END-IF
+           END-PERFORM.
+
+       PROMPT-PROFILE-NAME.
+           MOVE "Enter First Name:"
+               TO PROFILE-PROMPT
+           MOVE 50 TO PROFILE-FIELD-LIMIT
+           PERFORM PROMPT-PROFILE-FIELD
+           MOVE INPUT-LINE TO WS-FIRST-NAME
+           MOVE "Enter Last Name:" TO PROFILE-PROMPT
+           PERFORM PROMPT-PROFILE-FIELD
+           MOVE INPUT-LINE TO WS-LAST-NAME.
+
+       PROMPT-PROFILE-FIELD.
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               MOVE PROFILE-PROMPT TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               IF INPUT-LINE NOT = SPACES AND FUNCTION LENGTH(
+                   FUNCTION TRIM(INPUT-LINE TRAILING))
+                   <= PROFILE-FIELD-LIMIT
+                   EXIT PERFORM
+               END-IF
+               MOVE "Required field is blank or too long."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-PERFORM.
+
+       PROMPT-GRADUATION-YEAR.
+           MOVE "Enter Graduation Year (2026-2033):"
+               TO PROFILE-PROMPT
+           MOVE 4 TO PROFILE-FIELD-LIMIT
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               PERFORM PROMPT-PROFILE-FIELD
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               MOVE INPUT-LINE TO WS-GRADUATION-YEAR
+               IF WS-GRADUATION-YEAR IS NUMERIC
+                   AND WS-GRADUATION-YEAR >= "2026"
+                   AND WS-GRADUATION-YEAR <= "2033"
+                   EXIT PERFORM
+               END-IF
+               MOVE "Enter a four-digit year from 2026 to 2033."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-PERFORM.
+
+       SAVE-PROFILE.
+           PERFORM SET-PROFILE-FILENAME
+           CALL "CBL_CREATE_DIR" USING Z"Profiles"
+               RETURNING OMITTED
+           OPEN OUTPUT PROFILE-FILE
+           IF PROFILE-FILE-STATUS NOT = "00"
+               EXIT PARAGRAPH
+           END-IF
+           MOVE WS-ABOUT-ME TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           MOVE WS-FIRST-NAME TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           MOVE WS-LAST-NAME TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           MOVE WS-PROFILE-UNIVERSITY TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           MOVE WS-PROFILE-MAJOR TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           MOVE WS-GRADUATION-YEAR TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           MOVE EXPERIENCE-COUNT TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > 3
+               MOVE EXP-TITLE(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+               MOVE EXP-COMPANY(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+               MOVE EXP-DATES(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+               MOVE EXP-DESCRIPTION(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+           END-PERFORM
+           MOVE EDUCATION-COUNT TO PROFILE-RECORD
+           PERFORM WRITE-PROFILE-FIELD
+           PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > 3
+               MOVE EDU-DEGREE(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+               MOVE EDU-UNIVERSITY(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+               MOVE EDU-YEARS(IDX) TO PROFILE-RECORD
+               PERFORM WRITE-PROFILE-FIELD
+           END-PERFORM
+           IF PROFILE-FILE-STATUS = "00"
+               MOVE "Profile saved successfully." TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF
+           CLOSE PROFILE-FILE.
+
+       READ-PROFILE-FIELD.
+           IF PROFILE-FILE-STATUS = "00"
+               READ PROFILE-FILE
+           END-IF.
+
+       WRITE-PROFILE-FIELD.
+           IF PROFILE-FILE-STATUS = "00"
+               WRITE PROFILE-RECORD
+           END-IF.
+
+       PROMPT-ABOUT-ME.
+               MOVE "N" TO ABOUT-ME-OK
+
+               PERFORM UNTIL ABOUT-ME-OK = "Y"
+                   MOVE
+                       "Enter About Me (optional, max 200 chars, "
+                       TO OUTPUT-MESSAGE
+
+                   STRING
+                       FUNCTION TRIM(OUTPUT-MESSAGE TRAILING)
+                           DELIMITED BY SIZE
+                       "enter blank line to skip):"
+                           DELIMITED BY SIZE
+                       INTO OUTPUT-MESSAGE
+                   END-STRING
+
+                   PERFORM WRITE-OUTPUT
+                   PERFORM READ-NEXT-INPUT
+
+                   IF PROGRAM-DONE = "Y"
+                       MOVE "Y" TO ABOUT-ME-OK
+                   ELSE
+                       MOVE FUNCTION LENGTH(
+                           FUNCTION TRIM(INPUT-LINE TRAILING))
+                           TO ABOUT-ME-LEN
+
+                       IF ABOUT-ME-LEN = 0
+                           MOVE SPACES TO WS-ABOUT-ME
+                           MOVE "Y" TO ABOUT-ME-OK
+                       ELSE
+                           IF ABOUT-ME-LEN <= 200
+                               MOVE FUNCTION TRIM(
+                                   INPUT-LINE TRAILING)
+                                   TO WS-ABOUT-ME
+                               MOVE "Y" TO ABOUT-ME-OK
+                           ELSE
+                               MOVE
+                                   "Must be 200 characters or less."
+                                   TO OUTPUT-MESSAGE
+                               PERFORM WRITE-OUTPUT
+                           END-IF
+                       END-IF
+                   END-IF
+               END-PERFORM.
+
+       PROMPT-EXPERIENCE.
+           MOVE 0 TO EXPERIENCE-COUNT
+           INITIALIZE EXPERIENCE-TABLE
+           PERFORM UNTIL EXPERIENCE-COUNT >= 3
+               OR PROGRAM-DONE = "Y"
+               MOVE "Experience: enter ADD or DONE (max 3 entries)."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               EVALUATE FUNCTION UPPER-CASE(
+                   FUNCTION TRIM(INPUT-LINE))
+                   WHEN "DONE"
+                       EXIT PERFORM
+                   WHEN "ADD"
+                       ADD 1 TO EXPERIENCE-COUNT
+                       PERFORM PROMPT-EXPERIENCE-TITLE
+                       PERFORM PROMPT-EXPERIENCE-COMPANY
+                       PERFORM PROMPT-EXPERIENCE-DATES
+                       PERFORM PROMPT-EXPERIENCE-DESC
+                   WHEN OTHER
+                       MOVE "Please enter ADD or DONE."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+               END-EVALUATE
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-TITLE.
+           MOVE SPACES TO
+               EXP-TITLE(EXPERIENCE-COUNT)
+
+           PERFORM UNTIL
+               EXP-TITLE(EXPERIENCE-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Experience #"
+                       DELIMITED BY SIZE
+                   EXPERIENCE-COUNT
+                       DELIMITED BY SIZE
+                   " - Title:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-TITLE(
+                           EXPERIENCE-COUNT)
+
+                   IF EXP-TITLE(
+                       EXPERIENCE-COUNT) = SPACES
+                       MOVE "Title is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-COMPANY.
+           MOVE SPACES TO
+               EXP-COMPANY(EXPERIENCE-COUNT)
+
+           PERFORM UNTIL
+               EXP-COMPANY(EXPERIENCE-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Experience #"
+                       DELIMITED BY SIZE
+                   EXPERIENCE-COUNT
+                       DELIMITED BY SIZE
+                   " - Company/Organization:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-COMPANY(
+                           EXPERIENCE-COUNT)
+
+                   IF EXP-COMPANY(
+                       EXPERIENCE-COUNT) = SPACES
+                       MOVE "Company/Organization is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-DATES.
+           MOVE SPACES TO
+               EXP-DATES(EXPERIENCE-COUNT)
+
+           PERFORM UNTIL
+               EXP-DATES(EXPERIENCE-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Experience #"
+                       DELIMITED BY SIZE
+                   EXPERIENCE-COUNT
+                       DELIMITED BY SIZE
+                   " - Dates:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-DATES(
+                           EXPERIENCE-COUNT)
+
+                   IF EXP-DATES(
+                       EXPERIENCE-COUNT) = SPACES
+                       MOVE "Dates are required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-DESC.
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               MOVE "Description (optional, max 100 chars):"
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               IF FUNCTION LENGTH(
+                   FUNCTION TRIM(INPUT-LINE TRAILING)) <= 100
+                   MOVE INPUT-LINE TO
+                       EXP-DESCRIPTION(EXPERIENCE-COUNT)
+                   EXIT PERFORM
+               END-IF
+               MOVE "Description must be 100 characters or less."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-PERFORM.
+
+       PROMPT-EDUCATION.
+           MOVE 0 TO EDUCATION-COUNT
+           INITIALIZE EDUCATION-TABLE
+           PERFORM UNTIL EDUCATION-COUNT >= 3
+               OR PROGRAM-DONE = "Y"
+               MOVE "Education: enter ADD or DONE (max 3 entries)."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               EVALUATE FUNCTION UPPER-CASE(
+                   FUNCTION TRIM(INPUT-LINE))
+                   WHEN "DONE"
+                       EXIT PERFORM
+                   WHEN "ADD"
+                       ADD 1 TO EDUCATION-COUNT
+                       PERFORM PROMPT-EDUCATION-DEGREE
+                       PERFORM PROMPT-EDUCATION-UNIVERSITY
+                       PERFORM PROMPT-EDUCATION-YEARS
+                   WHEN OTHER
+                       MOVE "Please enter ADD or DONE."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+               END-EVALUATE
+           END-PERFORM.
+
+       PROMPT-EDUCATION-DEGREE.
+           MOVE SPACES TO
+               EDU-DEGREE(EDUCATION-COUNT)
+
+           PERFORM UNTIL
+               EDU-DEGREE(EDUCATION-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Education #"
+                       DELIMITED BY SIZE
+                   EDUCATION-COUNT
+                       DELIMITED BY SIZE
+                   " - Degree:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EDU-DEGREE(
+                           EDUCATION-COUNT)
+
+                   IF EDU-DEGREE(
+                       EDUCATION-COUNT) = SPACES
+                       MOVE "Degree is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EDUCATION-UNIVERSITY.
+           MOVE SPACES TO
+               EDU-UNIVERSITY(EDUCATION-COUNT)
+
+           PERFORM UNTIL
+               EDU-UNIVERSITY(EDUCATION-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Education #"
+                       DELIMITED BY SIZE
+                   EDUCATION-COUNT
+                       DELIMITED BY SIZE
+                   " - University/College:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EDU-UNIVERSITY(
+                           EDUCATION-COUNT)
+
+                   IF EDU-UNIVERSITY(
+                       EDUCATION-COUNT) = SPACES
+                       MOVE "University/College is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EDUCATION-YEARS.
+           MOVE SPACES TO
+               EDU-YEARS(EDUCATION-COUNT)
+
+           PERFORM UNTIL
+               EDU-YEARS(EDUCATION-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Education #"
+                       DELIMITED BY SIZE
+                   EDUCATION-COUNT
+                       DELIMITED BY SIZE
+                   " - Years Attended:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EDU-YEARS(
+                           EDUCATION-COUNT)
+
+                   IF EDU-YEARS(
+                       EDUCATION-COUNT) = SPACES
+                       MOVE "Years Attended is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
 
        EDIT-PROFILE.
            IF PROFILE-STATE = "Y"
-               MOVE "Profile editing is under construction."
-                   TO OUTPUT-MESSAGE
-           ELSE
-               MOVE "Please create your profile first."
-                   TO OUTPUT-MESSAGE
-           END-IF
-           PERFORM WRITE-OUTPUT.
+               PERFORM CREATE-PROFILE
+           END-IF.
 
        SHOW-PROFILE.
-      * Keep values blank until profile data capture is implemented.
            MOVE "------------- My Profile -------------"
                TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "Username:" TO OUTPUT-MESSAGE
+           MOVE FUNCTION CONCATENATE("Username: "
+               FUNCTION TRIM(WS-USERNAME TRAILING))
+               TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "Name:" TO OUTPUT-MESSAGE
+           MOVE FUNCTION CONCATENATE("Name: "
+               FUNCTION TRIM(WS-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-LAST-NAME TRAILING))
+               TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "University:" TO OUTPUT-MESSAGE
+           MOVE FUNCTION CONCATENATE("University: "
+               FUNCTION TRIM(WS-PROFILE-UNIVERSITY TRAILING))
+               TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "Major:" TO OUTPUT-MESSAGE
+           MOVE FUNCTION CONCATENATE("Major: "
+               FUNCTION TRIM(WS-PROFILE-MAJOR TRAILING))
+               TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "Graduation Year:" TO OUTPUT-MESSAGE
+           MOVE FUNCTION CONCATENATE("Graduation Year: "
+               FUNCTION TRIM(WS-GRADUATION-YEAR TRAILING))
+               TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            PERFORM WRITE-OUTPUT
-           MOVE "About Me:" TO OUTPUT-MESSAGE
+           MOVE FUNCTION CONCATENATE("About Me: "
+               FUNCTION TRIM(WS-ABOUT-ME TRAILING))
+               TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            PERFORM WRITE-OUTPUT
            MOVE "Experience:" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           MOVE "1." TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           MOVE "Company:" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           MOVE "Dates:" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           MOVE "Description:" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           PERFORM WRITE-OUTPUT
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > EXPERIENCE-COUNT
+               MOVE FUNCTION CONCATENATE(IDX ". Title: "
+                   FUNCTION TRIM(EXP-TITLE(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Company: "
+                   FUNCTION TRIM(EXP-COMPANY(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Dates: "
+                   FUNCTION TRIM(EXP-DATES(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Description: "
+                   FUNCTION TRIM(EXP-DESCRIPTION(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM WRITE-OUTPUT
+           END-PERFORM
            MOVE "Education:" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-           PERFORM WRITE-OUTPUT
-           MOVE "1. Degree:" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           MOVE "   University:" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           MOVE "   Years Attended:" TO OUTPUT-MESSAGE
-           PERFORM WRITE-OUTPUT
-           PERFORM WRITE-OUTPUT
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > EDUCATION-COUNT
+               MOVE FUNCTION CONCATENATE(IDX ". Degree: "
+                   FUNCTION TRIM(EDU-DEGREE(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("   University: "
+                   FUNCTION TRIM(EDU-UNIVERSITY(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("   Years Attended: "
+                   FUNCTION TRIM(EDU-YEARS(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM WRITE-OUTPUT
+           END-PERFORM
            MOVE "---" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            PERFORM WRITE-OUTPUT.
