@@ -124,11 +124,6 @@ order:
 | Experience | Optional; up to three entries using `ADD` or `DONE`. |
 | Education | Optional; up to three entries using `ADD` or `DONE`. |
 
-The PDF explicitly requires graduation years greater than 2025 and less
-than 2034. Those bounds take precedence over its conflicting 2025 example.
-The name and university/major length limits are implementation limits;
-the About Me and description limits follow the PDF's sample prompts.
-
 For each experience entry, enter `ADD`, followed by:
 
 1. Title.
@@ -199,14 +194,8 @@ it saves the same replacement details again.
 
 ## Requirements and Verification
 
-Epic 2 requires profile capture and editing, required-field validation,
-optional About Me and up to three experience/education entries, persistent
-storage linked to the account, complete profile viewing, and file-based
-input/output. These features are implemented in COBOL paragraphs in
-`InCollege.cbl`.
-
 All normal prompts, entered answers, confirmations, and displayed profiles
-are echoed to `InCollege-Output.txt`. This includes the login answers.
+are copied to `InCollege-Output.txt`. This includes the login answers.
 After preparing input for the saved accounts, compare terminal output with
 the generated file:
 
@@ -215,17 +204,7 @@ the generated file:
 diff -u console-output.txt InCollege-Output.txt
 ```
 
-A normal run should report no differences. Expected profile values depend
-on the saved data before the run. Regenerate the sample output when changing
-the input or its starting data; an older output file may describe a different
-run. The current input replaces the saved profile when its edit completes.
+A normal run should report no differences.
 
-Test creation, viewing, and editing with optional fields present and omitted;
-blank required answers; invalid and boundary graduation years; three entries
-in each section; and loading after restart. Check console/file equality for
-each scenario. Run tests against copies when you want to preserve saved data.
 
-The PDF also requires team submission materials: `Roles.txt`, sample input
-and output, story test input/output ZIPs, Jira records and a board screenshot,
-and a GitHub commit-history screenshot. These need separate team review;
-implemented program features alone do not complete the submission.
+
