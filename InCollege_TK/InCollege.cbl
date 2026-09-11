@@ -72,6 +72,16 @@
        01  ABOUT-ME-LEN             PIC 9(3).
        01  ABOUT-ME-OK              PIC X VALUE "N".
 
+       01  EXPERIENCE-COUNT         PIC 9 VALUE 0.
+       01  EXP-IDX                  PIC 9.
+
+       01  EXPERIENCE-TABLE.
+           05  EXPERIENCE-ENTRY OCCURS 3 TIMES.
+               10  EXP-TITLE       PIC X(250).
+               10  EXP-COMPANY     PIC X(250).
+               10  EXP-DATES       PIC X(250).
+               10  EXP-DESCRIPTION PIC X(100).
+
        PROCEDURE DIVISION.
 
        MAIN-PROCEDURE.
@@ -498,6 +508,8 @@
                MOVE SPACES TO MENU-CHOICE
            END-IF.
 
+
+
            PROMPT-ABOUT-ME.
                MOVE "N" TO ABOUT-ME-OK
     
@@ -542,3 +554,196 @@
                        END-IF
                    END-IF
                END-PERFORM.
+
+       PROMPT-EXPERIENCE.
+           MOVE 0 TO EXPERIENCE-COUNT
+           INITIALIZE EXPERIENCE-TABLE
+
+           PERFORM UNTIL EXPERIENCE-COUNT >= 3
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Add Experience (optional, max 3 entries. "
+                       DELIMITED BY SIZE
+                   "Enter 'DONE' to finish):"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE = "Y"
+                   CONTINUE
+               ELSE
+                   IF FUNCTION UPPER-CASE(
+                       FUNCTION TRIM(INPUT-LINE TRAILING))
+                       = "DONE"
+                       EXIT PERFORM
+                   ELSE
+                       ADD 1 TO EXPERIENCE-COUNT
+
+                       PERFORM PROMPT-EXPERIENCE-TITLE
+                       PERFORM PROMPT-EXPERIENCE-COMPANY
+                       PERFORM PROMPT-EXPERIENCE-DATES
+                       PERFORM PROMPT-EXPERIENCE-DESC
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-TITLE.
+           MOVE SPACES TO
+               EXP-TITLE(EXPERIENCE-COUNT)
+
+           PERFORM UNTIL
+               EXP-TITLE(EXPERIENCE-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Experience #"
+                       DELIMITED BY SIZE
+                   EXPERIENCE-COUNT
+                       DELIMITED BY SIZE
+                   " - Title:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-TITLE(
+                           EXPERIENCE-COUNT)
+
+                   IF EXP-TITLE(
+                       EXPERIENCE-COUNT) = SPACES
+                       MOVE "Title is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-COMPANY.
+           MOVE SPACES TO
+               EXP-COMPANY(EXPERIENCE-COUNT)
+
+           PERFORM UNTIL
+               EXP-COMPANY(EXPERIENCE-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Experience #"
+                       DELIMITED BY SIZE
+                   EXPERIENCE-COUNT
+                       DELIMITED BY SIZE
+                   " - Company/Organization:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-COMPANY(
+                           EXPERIENCE-COUNT)
+
+                   IF EXP-COMPANY(
+                       EXPERIENCE-COUNT) = SPACES
+                       MOVE "Company/Organization is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-DATES.
+           MOVE SPACES TO
+               EXP-DATES(EXPERIENCE-COUNT)
+
+           PERFORM UNTIL
+               EXP-DATES(EXPERIENCE-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Experience #"
+                       DELIMITED BY SIZE
+                   EXPERIENCE-COUNT
+                       DELIMITED BY SIZE
+                   " - Dates:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-DATES(
+                           EXPERIENCE-COUNT)
+
+                   IF EXP-DATES(
+                       EXPERIENCE-COUNT) = SPACES
+                       MOVE "Dates are required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EXPERIENCE-DESC.
+           MOVE SPACES TO OUTPUT-MESSAGE
+
+           STRING
+               "Experience #"
+                   DELIMITED BY SIZE
+               EXPERIENCE-COUNT
+                   DELIMITED BY SIZE
+               " - Description "
+                   DELIMITED BY SIZE
+               "(optional, max 100 chars, blank to skip):"
+                   DELIMITED BY SIZE
+               INTO OUTPUT-MESSAGE
+           END-STRING
+
+           PERFORM WRITE-OUTPUT
+           PERFORM READ-NEXT-INPUT
+
+           IF PROGRAM-DONE NOT = "Y"
+               IF FUNCTION LENGTH(
+                   FUNCTION TRIM(
+                       INPUT-LINE TRAILING)) <= 100
+
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EXP-DESCRIPTION(
+                           EXPERIENCE-COUNT)
+               ELSE
+                   MOVE
+                       "Description must be 100 characters or less."
+                       TO OUTPUT-MESSAGE
+                   PERFORM WRITE-OUTPUT
+                   PERFORM PROMPT-EXPERIENCE-DESC
+               END-IF
+           END-IF.
+
+           
