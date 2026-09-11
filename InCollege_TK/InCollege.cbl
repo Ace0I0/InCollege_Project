@@ -68,6 +68,7 @@
        01  HAS-DIGIT                PIC 9.
        01  HAS-SPECIAL              PIC 9.
 
+
        01  WS-ABOUT-ME              PIC X(200).
        01  ABOUT-ME-LEN             PIC 9(3).
        01  ABOUT-ME-OK              PIC X VALUE "N".
@@ -81,6 +82,16 @@
                10  EXP-COMPANY     PIC X(250).
                10  EXP-DATES       PIC X(250).
                10  EXP-DESCRIPTION PIC X(100).
+
+       01  EDUCATION-COUNT          PIC 9 VALUE 0.
+       01  EDU-IDX                  PIC 9.
+
+       01  EDUCATION-TABLE.
+           05  EDUCATION-ENTRY OCCURS 3 TIMES.
+               10  EDU-DEGREE      PIC X(250).
+               10  EDU-UNIVERSITY  PIC X(250).
+               10  EDU-YEARS       PIC X(250).
+
 
        PROCEDURE DIVISION.
 
@@ -745,5 +756,160 @@
                    PERFORM PROMPT-EXPERIENCE-DESC
                END-IF
            END-IF.
+
+       PROMPT-EDUCATION.
+           MOVE 0 TO EDUCATION-COUNT
+           INITIALIZE EDUCATION-TABLE
+
+           PERFORM UNTIL EDUCATION-COUNT >= 3
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Add Education (optional, max 3 entries. "
+                       DELIMITED BY SIZE
+                   "Enter 'DONE' to finish):"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE = "Y"
+                   CONTINUE
+               ELSE
+                   IF FUNCTION UPPER-CASE(
+                       FUNCTION TRIM(INPUT-LINE TRAILING))
+                       = "DONE"
+                       EXIT PERFORM
+                   ELSE
+                       ADD 1 TO EDUCATION-COUNT
+
+                       PERFORM PROMPT-EDUCATION-DEGREE
+                       PERFORM PROMPT-EDUCATION-UNIVERSITY
+                       PERFORM PROMPT-EDUCATION-YEARS
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EDUCATION-DEGREE.
+           MOVE SPACES TO
+               EDU-DEGREE(EDUCATION-COUNT)
+
+           PERFORM UNTIL
+               EDU-DEGREE(EDUCATION-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Education #"
+                       DELIMITED BY SIZE
+                   EDUCATION-COUNT
+                       DELIMITED BY SIZE
+                   " - Degree:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EDU-DEGREE(
+                           EDUCATION-COUNT)
+
+                   IF EDU-DEGREE(
+                       EDUCATION-COUNT) = SPACES
+                       MOVE "Degree is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EDUCATION-UNIVERSITY.
+           MOVE SPACES TO
+               EDU-UNIVERSITY(EDUCATION-COUNT)
+
+           PERFORM UNTIL
+               EDU-UNIVERSITY(EDUCATION-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Education #"
+                       DELIMITED BY SIZE
+                   EDUCATION-COUNT
+                       DELIMITED BY SIZE
+                   " - University/College:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EDU-UNIVERSITY(
+                           EDUCATION-COUNT)
+
+                   IF EDU-UNIVERSITY(
+                       EDUCATION-COUNT) = SPACES
+                       MOVE "University/College is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       PROMPT-EDUCATION-YEARS.
+           MOVE SPACES TO
+               EDU-YEARS(EDUCATION-COUNT)
+
+           PERFORM UNTIL
+               EDU-YEARS(EDUCATION-COUNT)
+                   NOT = SPACES
+               OR PROGRAM-DONE = "Y"
+
+               MOVE SPACES TO OUTPUT-MESSAGE
+
+               STRING
+                   "Education #"
+                       DELIMITED BY SIZE
+                   EDUCATION-COUNT
+                       DELIMITED BY SIZE
+                   " - Years Attended:"
+                       DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               END-STRING
+
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(
+                       INPUT-LINE TRAILING)
+                       TO EDU-YEARS(
+                           EDUCATION-COUNT)
+
+                   IF EDU-YEARS(
+                       EDUCATION-COUNT) = SPACES
+                       MOVE "Years Attended is required."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
 
            
