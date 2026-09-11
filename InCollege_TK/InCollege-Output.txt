@@ -2,16 +2,6 @@ Welcome to InCollege!
 Log In
 Create New Account
 Enter your choice:
-2
-Please enter your username:
-TestUser4
-Please enter your password:
-Passw0rd!
-Account created successfully.
-Welcome to InCollege!
-Log In
-Create New Account
-Enter your choice:
 1
 Please enter your username:
 TestUser4

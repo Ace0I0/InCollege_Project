@@ -60,7 +60,6 @@
        01  OUTPUT-MESSAGE           PIC X(80).
        01  INPUT-LINE               PIC X(80).
        01  MENU-CHOICE              PIC X(20).
-       01  PROFILE-CHOICE           PIC X(20).
        01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
