@@ -1,11 +1,30 @@
 2
-TestUser
-Passw0rd!
+ElyssaWaite
+Get!good546
 1
-TestUser
-Passw0rd!
-1
+ElyssaWaite
+Get!good546
+4
+Elyssa
+Waite
+Hillsborough Community College
+Computer Science
+2026
+I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+ADD
+Registered Behavior Technician
+Brightside ABA
+August 2024 - Present
+Implemented behavior plans with supervision.
+DONE
+ADD
+Associate in Arts
+Hillsborough Community College
+2021 - 2023
+ADD
+Bachelors of Computer Science
+University of South Florida
+2023 - 2027
+DONE
 2
-3
-1
-6
+4

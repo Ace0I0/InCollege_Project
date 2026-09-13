@@ -4,9 +4,9 @@ Create New Account
 Enter your choice:
 2
 Please enter your username:
-TestUser
+ElyssaWaite
 Please enter your password:
-Passw0rd!
+Get!good546
 Account created successfully.
 Welcome to InCollege!
 Log In
@@ -14,53 +14,97 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-TestUser
+ElyssaWaite
 Please enter your password:
-Passw0rd!
+Get!good546
 You have successfully logged in.
-Welcome, TestUser!
+Welcome, ElyssaWaite!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Logout
+4. Create My Profile
+6. Logout
 Enter your choice:
-1
-Job search/internship is under construction.
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. Logout
-Enter your choice:
+4
+------------- Create Profile -------------
+Enter First Name:
+Elyssa
+Enter Last Name:
+Waite
+Enter University/College:
+Hillsborough Community College
+Enter Major:
+Computer Science
+Enter Graduation Year (2026-2033):
+2026
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #1 - Title:
+Registered Behavior Technician
+Experience #1 - Company/Organization:
+Brightside ABA
+Experience #1 - Dates:
+August 2024 - Present
+Description (optional, max 100 chars):
+Implemented behavior plans with supervision.
+Experience: enter ADD or DONE (max 3 entries).
+DONE
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #1 - Degree:
+Associate in Arts
+Education #1 - University/College:
+Hillsborough Community College
+Education #1 - Years Attended:
+2021 - 2023
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #2 - Degree:
+Bachelors of Computer Science
+Education #2 - University/College:
+University of South Florida
+Education #2 - Years Attended:
+2023 - 2027
+Education: enter ADD or DONE (max 3 entries).
+DONE
+Profile saved successfully.
+Press 2 to return to the main menu:
 2
-Find someone you know is under construction.
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. Logout
+4. View My Profile
+5. Edit My Profile
+6. Logout
 Enter your choice:
-3
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
-Enter your choice:
-1
-This skill is under construction.
-Learn a New Skill:
-Python Programming
-Resume Writing
-Interview Preparation
-Public Speaking
-Time Management
-Go Back
-Enter your choice:
-6
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. Logout
-Enter your choice:
+4
+------------- My Profile -------------
+Username: ElyssaWaite
+Name: Elyssa Waite
+University: Hillsborough Community College
+Major: Computer Science
+Graduation Year: 2026
+
+About Me: I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+
+Experience:
+1. Title: Registered Behavior Technician
+Company: Brightside ABA
+Dates: August 2024 - Present
+Description: Implemented behavior plans with supervision.
+
+Education:
+1. Degree: Associate in Arts
+   University: Hillsborough Community College
+   Years Attended: 2021 - 2023
+
+2. Degree: Bachelors of Computer Science
+   University: University of South Florida
+   Years Attended: 2023 - 2027
+
+---
+
+Press 2 to return to the main menu:
 --- END_OF_PROGRAM_EXECUTION ---
