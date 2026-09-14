@@ -1,11 +1,31 @@
+1
+ProfileTest1
+Profile123!
+4
 2
-TestUser
-Passw0rd!
-1
-TestUser
-Passw0rd!
-1
+5
+John
+Doe
+University of South Florida
+Computer Science
+2030
+Software developer focused on building reliable applications.
+ADD
+Junior Software Developer
+Example Software
+2028-2029
+Built new features and improved automated test coverage.
+DONE
+ADD
+Associate of Science
+Community College
+2024-2026
+ADD
+Bachelor of Science
+University of South Florida
+2026-2030
+DONE
 2
-3
-1
+4
+2
 6
