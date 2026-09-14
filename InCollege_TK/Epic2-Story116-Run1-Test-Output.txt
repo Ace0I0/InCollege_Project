@@ -1,0 +1,75 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+Please enter your username:
+PersistUser
+Please enter your password:
+Persist1!
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+PersistUser
+Please enter your password:
+Persist1!
+You have successfully logged in.
+Welcome, PersistUser!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. Logout
+Enter your choice:
+4
+------------- Create Profile -------------
+Enter First Name:
+Persist
+Enter Last Name:
+Tester
+Enter University/College:
+Persistence University
+Enter Major:
+Software Testing
+Enter Graduation Year (2026-2033):
+2028
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+Unique marker for story 116 persistence.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #1 - Title:
+QA Intern
+Experience #1 - Company/Organization:
+PersistCorp
+Experience #1 - Dates:
+Summer 2027
+Description (optional, max 100 chars):
+Wrote regression tests.
+Experience: enter ADD or DONE (max 3 entries).
+DONE
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #1 - Degree:
+Bachelor of Science
+Education #1 - University/College:
+Persistence University
+Education #1 - Years Attended:
+2024-2028
+Education: enter ADD or DONE (max 3 entries).
+DONE
+Profile saved successfully.
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
+--- END_OF_PROGRAM_EXECUTION ---
