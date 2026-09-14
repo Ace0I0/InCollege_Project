@@ -2,98 +2,71 @@ Welcome to InCollege!
 Log In
 Create New Account
 Enter your choice:
+2
+Please enter your username:
+ElyssaWaite
+Please enter your password:
+Get!good546
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
 1
 Please enter your username:
-ProfileTest1
+ElyssaWaite
 Please enter your password:
-Profile123!
+Get!good546
 You have successfully logged in.
-Welcome, ProfileTest1!
+Welcome, ElyssaWaite!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
-4. View My Profile
-5. Edit My Profile
+4. Create My Profile
 6. Logout
 Enter your choice:
 4
-------------- My Profile -------------
-Username: ProfileTest1
-Name: John Doe
-University: University of South Florida
-Major: Computer Science
-Graduation Year: 2030
-
-About Me: Software developer focused on building reliable applications.
-
-Experience:
-1. Title: Junior Software Developer
-Company: Example Software
-Dates: 2028-2029
-Description: Built new features and improved automated test coverage.
-
-Education:
-1. Degree: Associate of Science
-   University: Community College
-   Years Attended: 2024-2026
-
-2. Degree: Bachelor of Science
-   University: University of South Florida
-   Years Attended: 2026-2030
-
----
-
-Press 2 to return to the main menu:
-2
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. View My Profile
-5. Edit My Profile
-6. Logout
-Enter your choice:
-5
-------------- Edit Profile -------------
+------------- Create Profile -------------
 Enter First Name:
-John
+Elyssa
 Enter Last Name:
-Doe
+Waite
 Enter University/College:
-University of South Florida
+Hillsborough Community College
 Enter Major:
 Computer Science
 Enter Graduation Year (2026-2033):
-2030
+2026
 Enter About Me (optional, max 200 chars,enter blank line to skip):
-Software developer focused on building reliable applications.
+I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
 Experience: enter ADD or DONE (max 3 entries).
 ADD
 Experience #1 - Title:
-Junior Software Developer
+Registered Behavior Technician
 Experience #1 - Company/Organization:
-Example Software
+Brightside ABA
 Experience #1 - Dates:
-2028-2029
+August 2024 - Present
 Description (optional, max 100 chars):
-Built new features and improved automated test coverage.
+Implemented behavior plans with supervision.
 Experience: enter ADD or DONE (max 3 entries).
 DONE
 Education: enter ADD or DONE (max 3 entries).
 ADD
 Education #1 - Degree:
-Associate of Science
+Associate in Arts
 Education #1 - University/College:
-Community College
+Hillsborough Community College
 Education #1 - Years Attended:
-2024-2026
+2021 - 2023
 Education: enter ADD or DONE (max 3 entries).
 ADD
 Education #2 - Degree:
-Bachelor of Science
+Bachelors of Computer Science
 Education #2 - University/College:
 University of South Florida
 Education #2 - Years Attended:
-2026-2030
+2023 - 2027
 Education: enter ADD or DONE (max 3 entries).
 DONE
 Profile saved successfully.
@@ -108,39 +81,30 @@ Press 2 to return to the main menu:
 Enter your choice:
 4
 ------------- My Profile -------------
-Username: ProfileTest1
-Name: John Doe
-University: University of South Florida
+Username: ElyssaWaite
+Name: Elyssa Waite
+University: Hillsborough Community College
 Major: Computer Science
-Graduation Year: 2030
+Graduation Year: 2026
 
-About Me: Software developer focused on building reliable applications.
+About Me: I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
 
 Experience:
-1. Title: Junior Software Developer
-Company: Example Software
-Dates: 2028-2029
-Description: Built new features and improved automated test coverage.
+1. Title: Registered Behavior Technician
+Company: Brightside ABA
+Dates: August 2024 - Present
+Description: Implemented behavior plans with supervision.
 
 Education:
-1. Degree: Associate of Science
-   University: Community College
-   Years Attended: 2024-2026
+1. Degree: Associate in Arts
+   University: Hillsborough Community College
+   Years Attended: 2021 - 2023
 
-2. Degree: Bachelor of Science
+2. Degree: Bachelors of Computer Science
    University: University of South Florida
-   Years Attended: 2026-2030
+   Years Attended: 2023 - 2027
 
 ---
 
 Press 2 to return to the main menu:
-2
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. View My Profile
-5. Edit My Profile
-6. Logout
-Enter your choice:
-6
 --- END_OF_PROGRAM_EXECUTION ---

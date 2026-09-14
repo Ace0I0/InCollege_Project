@@ -1,31 +1,30 @@
+2
+ElyssaWaite
+Get!good546
 1
-ProfileTest1
-Profile123!
+ElyssaWaite
+Get!good546
 4
-2
-5
-John
-Doe
-University of South Florida
+Elyssa
+Waite
+Hillsborough Community College
 Computer Science
-2030
-Software developer focused on building reliable applications.
+2026
+I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
 ADD
-Junior Software Developer
-Example Software
-2028-2029
-Built new features and improved automated test coverage.
+Registered Behavior Technician
+Brightside ABA
+August 2024 - Present
+Implemented behavior plans with supervision.
 DONE
 ADD
-Associate of Science
-Community College
-2024-2026
+Associate in Arts
+Hillsborough Community College
+2021 - 2023
 ADD
-Bachelor of Science
+Bachelors of Computer Science
 University of South Florida
-2026-2030
+2023 - 2027
 DONE
 2
 4
-2
-6

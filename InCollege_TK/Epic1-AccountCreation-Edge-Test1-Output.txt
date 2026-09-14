@@ -1,0 +1,15 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+Please enter your username:
+EdgeTest1
+Please enter your password:
+Test1!Aa
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+--- END_OF_PROGRAM_EXECUTION ---
