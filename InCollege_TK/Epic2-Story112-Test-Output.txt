@@ -4,9 +4,9 @@ Create New Account
 Enter your choice:
 2
 Please enter your username:
-ElyssaWaite
+ExpEduUser
 Please enter your password:
-Get!good546
+ExpEdu1!
 Account created successfully.
 Welcome to InCollege!
 Log In
@@ -14,11 +14,11 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-ElyssaWaite
+ExpEduUser
 Please enter your password:
-Get!good546
+ExpEdu1!
 You have successfully logged in.
-Welcome, ElyssaWaite!
+Welcome, ExpEduUser!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
@@ -28,47 +28,71 @@ Enter your choice:
 4
 ------------- Create Profile -------------
 Enter First Name:
-Elyssa
+Alex
 Enter Last Name:
-Waite
+Rivera
 Enter University/College:
-Hillsborough Community College
+State University
 Enter Major:
-Computer Science
+Information Systems
 Enter Graduation Year (2026-2033):
-2026
+2029
 Enter About Me (optional, max 200 chars,enter blank line to skip):
-I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+Testing the three-entry limits.
 Experience: enter ADD or DONE (max 3 entries).
 ADD
 Experience #1 - Title:
-Registered Behavior Technician
+Intern
 Experience #1 - Company/Organization:
-Brightside ABA
+First Tech
 Experience #1 - Dates:
-August 2024 - Present
+Summer 2026
 Description (optional, max 100 chars):
-Implemented behavior plans with supervision.
+First job.
 Experience: enter ADD or DONE (max 3 entries).
-DONE
+ADD
+Experience #2 - Title:
+Analyst
+Experience #2 - Company/Organization:
+Second Tech
+Experience #2 - Dates:
+2027-2028
+Description (optional, max 100 chars):
+Second job.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #3 - Title:
+Lead
+Experience #3 - Company/Organization:
+Third Tech
+Experience #3 - Dates:
+2028-2029
+Description (optional, max 100 chars):
+Third job.
 Education: enter ADD or DONE (max 3 entries).
 ADD
 Education #1 - Degree:
-Associate in Arts
+Associate of Arts
 Education #1 - University/College:
-Hillsborough Community College
+City College
 Education #1 - Years Attended:
-2021 - 2023
+2023-2025
 Education: enter ADD or DONE (max 3 entries).
 ADD
 Education #2 - Degree:
-Bachelors of Computer Science
+Bachelor of Science
 Education #2 - University/College:
-University of South Florida
+State University
 Education #2 - Years Attended:
-2023 - 2027
+2025-2029
 Education: enter ADD or DONE (max 3 entries).
-DONE
+ADD
+Education #3 - Degree:
+Certificate
+Education #3 - University/College:
+Online Academy
+Education #3 - Years Attended:
+2026-2027
 Profile saved successfully.
 Press 2 to return to the main menu:
 2
@@ -81,30 +105,53 @@ Press 2 to return to the main menu:
 Enter your choice:
 4
 ------------- My Profile -------------
-Username: ElyssaWaite
-Name: Elyssa Waite
-University: Hillsborough Community College
-Major: Computer Science
-Graduation Year: 2026
+Username: ExpEduUser
+Name: Alex Rivera
+University: State University
+Major: Information Systems
+Graduation Year: 2029
 
-About Me: I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+About Me: Testing the three-entry limits.
 
 Experience:
-1. Title: Registered Behavior Technician
-Company: Brightside ABA
-Dates: August 2024 - Present
-Description: Implemented behavior plans with supervision.
+1. Title: Intern
+Company: First Tech
+Dates: Summer 2026
+Description: First job.
+
+2. Title: Analyst
+Company: Second Tech
+Dates: 2027-2028
+Description: Second job.
+
+3. Title: Lead
+Company: Third Tech
+Dates: 2028-2029
+Description: Third job.
 
 Education:
-1. Degree: Associate in Arts
-   University: Hillsborough Community College
-   Years Attended: 2021 - 2023
+1. Degree: Associate of Arts
+   University: City College
+   Years Attended: 2023-2025
 
-2. Degree: Bachelors of Computer Science
-   University: University of South Florida
-   Years Attended: 2023 - 2027
+2. Degree: Bachelor of Science
+   University: State University
+   Years Attended: 2025-2029
+
+3. Degree: Certificate
+   University: Online Academy
+   Years Attended: 2026-2027
 
 ---
 
 Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
 --- END_OF_PROGRAM_EXECUTION ---
