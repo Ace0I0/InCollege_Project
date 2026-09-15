@@ -1,0 +1,26 @@
+2
+PersistUser
+Persist1!
+1
+PersistUser
+Persist1!
+4
+Persist
+Tester
+Persistence University
+Software Testing
+2028
+Unique marker for story 116 persistence.
+ADD
+QA Intern
+PersistCorp
+Summer 2027
+Wrote regression tests.
+DONE
+ADD
+Bachelor of Science
+Persistence University
+2024-2028
+DONE
+2
+6

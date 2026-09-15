@@ -1,0 +1,153 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+Please enter your username:
+EditUser
+Please enter your password:
+Edit123!
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+EditUser
+Please enter your password:
+Edit123!
+You have successfully logged in.
+Welcome, EditUser!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. Logout
+Enter your choice:
+4
+------------- Create Profile -------------
+Enter First Name:
+Pat
+Enter Last Name:
+Original
+Enter University/College:
+Old College
+Enter Major:
+Biology
+Enter Graduation Year (2026-2033):
+2027
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+Original about me before edit.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #1 - Title:
+Original Intern
+Experience #1 - Company/Organization:
+OldCo
+Experience #1 - Dates:
+2026
+Description (optional, max 100 chars):
+Old description.
+Experience: enter ADD or DONE (max 3 entries).
+DONE
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #1 - Degree:
+Associate of Arts
+Education #1 - University/College:
+Old College
+Education #1 - Years Attended:
+2020-2022
+Education: enter ADD or DONE (max 3 entries).
+DONE
+Profile saved successfully.
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+5
+------------- Edit Profile -------------
+Enter First Name:
+Sam
+Enter Last Name:
+Updated
+Enter University/College:
+New University
+Enter Major:
+Chemistry
+Enter Graduation Year (2026-2033):
+2031
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+Updated about me after edit.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #1 - Title:
+Senior Tester
+Experience #1 - Company/Organization:
+NewCo
+Experience #1 - Dates:
+2029-2030
+Description (optional, max 100 chars):
+New description.
+Experience: enter ADD or DONE (max 3 entries).
+DONE
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #1 - Degree:
+Bachelor of Science
+Education #1 - University/College:
+New University
+Education #1 - Years Attended:
+2027-2031
+Education: enter ADD or DONE (max 3 entries).
+DONE
+Profile saved successfully.
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+4
+------------- My Profile -------------
+Username: EditUser
+Name: Sam Updated
+University: New University
+Major: Chemistry
+Graduation Year: 2031
+
+About Me: Updated about me after edit.
+
+Experience:
+1. Title: Senior Tester
+Company: NewCo
+Dates: 2029-2030
+Description: New description.
+
+Education:
+1. Degree: Bachelor of Science
+   University: New University
+   Years Attended: 2027-2031
+
+---
+
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
+--- END_OF_PROGRAM_EXECUTION ---

@@ -1,0 +1,52 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+PersistUser
+Please enter your password:
+Persist1!
+You have successfully logged in.
+Welcome, PersistUser!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+4
+------------- My Profile -------------
+Username: PersistUser
+Name: Persist Tester
+University: Persistence University
+Major: Software Testing
+Graduation Year: 2028
+
+About Me: Unique marker for story 116 persistence.
+
+Experience:
+1. Title: QA Intern
+Company: PersistCorp
+Dates: Summer 2027
+Description: Wrote regression tests.
+
+Education:
+1. Degree: Bachelor of Science
+   University: Persistence University
+   Years Attended: 2024-2028
+
+---
+
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
+--- END_OF_PROGRAM_EXECUTION ---
