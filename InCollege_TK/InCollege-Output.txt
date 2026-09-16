@@ -77,7 +77,51 @@ Education #3 - Years Attended:
 2028 - 2029
 Profile saved successfully.
 Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+5
+------------- Edit Profile -------------
+Enter First Name:
+Sam
+Enter Last Name:
+Updated
+Enter University/College:
+New University
+Enter Major:
+Chemistry
+Enter Graduation Year (2026-2033):
+2031
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+Updated about me after edit.
+Experience: enter ADD or DONE (max 3 entries).
+ADD
+Experience #1 - Title:
+Senior Tester
+Experience #1 - Company/Organization:
+NewCo
+Experience #1 - Dates:
+2029-2030
+Description (optional, max 100 chars):
+New description.
+Experience: enter ADD or DONE (max 3 entries).
 DONE
+Education: enter ADD or DONE (max 3 entries).
+ADD
+Education #1 - Degree:
+Bachelor of Science
+Education #1 - University/College:
+New University
+Education #1 - Years Attended:
+2027-2031
+Education: enter ADD or DONE (max 3 entries).
+DONE
+Profile saved successfully.
 Press 2 to return to the main menu:
 2
 1. Search for a job
@@ -90,33 +134,34 @@ Enter your choice:
 4
 ------------- My Profile -------------
 Username: ElyssaWaite
-Name: Elyssa Waite
-University: Hillsborough Community College
-Major: Computer Science
-Graduation Year: 2026
+Name: Sam Updated
+University: New University
+Major: Chemistry
+Graduation Year: 2031
 
-About Me: I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+About Me: Updated about me after edit.
 
 Experience:
-1. Title: Registered Behavior Technician
-Company: Brightside ABA
-Dates: August 2024 - Present
-Description: Implemented behavior plans with supervision.
+1. Title: Senior Tester
+Company: NewCo
+Dates: 2029-2030
+Description: New description.
 
 Education:
-1. Degree: Associate in Arts
-   University: Hillsborough Community College
-   Years Attended: 2021 - 2023
-
-2. Degree: Bachelors of Computer Science
-   University: University of South Florida
-   Years Attended: 2023 - 2027
-
-3. Degree: Degree in Nothing
-   University: University of Nowhere
-   Years Attended: 2028 - 2029
+1. Degree: Bachelor of Science
+   University: New University
+   Years Attended: 2027-2031
 
 ---
 
 Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
 --- END_OF_PROGRAM_EXECUTION ---
