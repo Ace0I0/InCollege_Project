@@ -172,39 +172,51 @@ and slots. Keep those blank lines because loading uses this order. The
 viewer adds labels and formatting; the saved file contains the values.
 Profiles remain available after restarting the application.
 
-Files written by the earlier single-line format need conversion before
-this version can load them. The populated profile present during the
-format change was converted to the current layout.
-
 ## Included Input Example
 
-The current [InCollege-Input.txt](InCollege_TK/InCollege-Input.txt) performs:
+The current [InCollege-Input.txt](InCollege_TK/InCollege-Input.txt) is a
+typical Week 2 run:
 
-1. Log in as `ProfileTest1` using `Profile123!`.
-2. View the existing profile and return with `2`.
-3. Select Edit with `5` and enter replacement profile information.
-4. Return with `2`, view the updated profile with `4`, and return with `2`.
-5. Log out with `6`.
+1. Create a new account `ElyssaWaite` with password `Get!good546`.
+2. Log in with that account.
+3. Create a profile (name, university, major, graduation year 2026,
+   About Me, one experience entry, three education entries). After the
+   third education entry the program saves without another `DONE`.
+4. Return to the main menu with `2`, then choose `5` to edit the profile.
+5. Replace the profile with Sam Updated, New University, Chemistry, 2031,
+   new About Me, one experience entry, and one education entry.
+6. Return with `2`, view the updated profile with `4`, return with `2`,
+   and log out with `6`.
 
-The account and a populated profile must already exist for this sequence.
-The edit supplies John Doe, Computer Science, graduation year 2030, an
-About Me description, one experience entry, and two education entries.
-There is no registration or profile-creation step in this input. Repeating
-it saves the same replacement details again.
+View should show the edited values (Sam Updated), not the original Elyssa
+create data. Because this script registers `ElyssaWaite`, start from a
+folder with no existing `accounts.dat` entry for that username:
+
+```bash
+rm -f accounts.dat Profiles/ElyssaWaite.dat
+cobc -x -o InCollege InCollege.cbl
+./InCollege
+```
+
+## Test Files
+
+Individual Epic 2 cases live next to the program as
+`Epic2-Story*-Test-Input*.txt` and `Epic2-Story*-Test-Output*.txt`.
+Packaged copies for submission are `Epic2-Storyx-Test-Input.zip` and
+`Epic2-Storyx-Test-Output.zip` in `InCollege_TK/`.
 
 ## Requirements and Verification
 
-All normal prompts, entered answers, confirmations, and displayed profiles
-are copied to `InCollege-Output.txt`. This includes the login answers.
-After preparing input for the saved accounts, compare terminal output with
-the generated file:
+All prompts, typed answers, confirmations, and displayed profiles are
+copied to `InCollege-Output.txt`. After a clean run of the sample input,
+the terminal transcript should match that file:
 
 ```bash
 ./InCollege > console-output.txt
 diff -u console-output.txt InCollege-Output.txt
 ```
 
-A normal run should report no differences.
+A matching run reports no differences.
 
 
 

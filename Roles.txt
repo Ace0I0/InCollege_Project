@@ -1,5 +1,5 @@
 CEN4020 - Team Kansas
-Epic #2: Log In, Part 2
+Epic #2: Profile Management, Part 2
 
 Week 2 Roles
 
