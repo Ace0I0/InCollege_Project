@@ -68,8 +68,16 @@ University of South Florida
 Education #2 - Years Attended:
 2023 - 2027
 Education: enter ADD or DONE (max 3 entries).
-DONE
+ADD
+Education #3 - Degree:
+Degree in Nothing
+Education #3 - University/College:
+University of Nowhere
+Education #3 - Years Attended:
+2028 - 2029
 Profile saved successfully.
+Press 2 to return to the main menu:
+DONE
 Press 2 to return to the main menu:
 2
 1. Search for a job
@@ -103,6 +111,10 @@ Education:
 2. Degree: Bachelors of Computer Science
    University: University of South Florida
    Years Attended: 2023 - 2027
+
+3. Degree: Degree in Nothing
+   University: University of Nowhere
+   Years Attended: 2028 - 2029
 
 ---
 

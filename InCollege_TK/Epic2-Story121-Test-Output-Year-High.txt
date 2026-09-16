@@ -1,0 +1,42 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+Please enter your username:
+ElyssaWaite
+Please enter your password:
+Get!good546
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+ElyssaWaite
+Please enter your password:
+Get!good546
+You have successfully logged in.
+Welcome, ElyssaWaite!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. Logout
+Enter your choice:
+4
+------------- Create Profile -------------
+Enter First Name:
+Elyssa
+Enter Last Name:
+Waite
+Enter University/College:
+University of Waterloo
+Enter Major:
+Break Dancing
+Enter Graduation Year (2026-2033):
+2040
+Enter a four-digit year from 2026 to 2033.
+Enter Graduation Year (2026-2033):
+--- END_OF_PROGRAM_EXECUTION ---

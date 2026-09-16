@@ -1,0 +1,44 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+Please enter your username:
+ElyssaWaite
+Please enter your password:
+Get!good546
+Account created successfully.
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+ElyssaWaite
+Please enter your password:
+Get!good546
+You have successfully logged in.
+Welcome, ElyssaWaite!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. Logout
+Enter your choice:
+4
+------------- Create Profile -------------
+Enter First Name:
+Elyssa
+Enter Last Name:
+Waite
+Enter University/College:
+Hillsborough Community College
+Enter Major:
+Computer Science
+Enter Graduation Year (2026-2033):
+2026
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+This will go over the character limit. This will go over the character limit. This will go over the character limit. This will go over the character limit. This will go over the character limit. This will go over the character limit.This will go over
+Must be 200 characters or less.
+Enter About Me (optional, max 200 chars,enter blank line to skip):
+--- END_OF_PROGRAM_EXECUTION ---

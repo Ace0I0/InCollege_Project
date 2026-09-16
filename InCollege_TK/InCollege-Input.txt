@@ -25,6 +25,10 @@ ADD
 Bachelors of Computer Science
 University of South Florida
 2023 - 2027
+ADD
+Degree in Nothing
+University of Nowhere
+2028 - 2029
 DONE
 2
 4
