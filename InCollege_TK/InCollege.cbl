@@ -60,6 +60,8 @@
        01  OUTPUT-MESSAGE           PIC X(300).
        01  INPUT-LINE               PIC X(250).
        01  MENU-CHOICE              PIC X(20).
+       01  WS-SEARCH-MENU-CHOICE    PIC X(20).
+       01  WS-PROFILE-MENU-CHOICE   PIC X(20).
        01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
@@ -531,7 +533,16 @@
                                INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "2"
-                           PERFORM USER-SEARCH-NAME
+                           MOVE "1" TO WS-SEARCH-MENU-CHOICE
+                           PERFORM UNTIL PROGRAM-DONE = "Y"
+                               OR WS-SEARCH-MENU-CHOICE = "2"
+                               PERFORM USER-SEARCH-NAME
+                               IF PROGRAM-DONE NOT = "Y"
+      * Matching and profile display will be added here.
+                                   PERFORM
+                                       PROFILE-SEARCH-RETURN-MENU
+                               END-IF
+                           END-PERFORM
                        WHEN "3"
                            PERFORM SKILLS-MENU
                        WHEN "4"
@@ -563,7 +574,7 @@
            MOVE "Enter the first name to search for:"
                TO PROFILE-PROMPT
            MOVE 50 TO PROFILE-FIELD-LIMIT
-           PERFORM PROMPT-PROFILE-FIELD
+           PERFORM NAME-INPUT-RECEIVER
            IF PROGRAM-DONE = "Y"
                EXIT PARAGRAPH
            END-IF
@@ -572,7 +583,7 @@
            MOVE "Enter the last name to search for:"
                TO PROFILE-PROMPT
            MOVE 50 TO PROFILE-FIELD-LIMIT
-           PERFORM PROMPT-PROFILE-FIELD
+           PERFORM NAME-INPUT-RECEIVER
            IF PROGRAM-DONE NOT = "Y"
                MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
                    TO WS-USER-SEARCH-LAST-NAME
@@ -683,18 +694,76 @@
                PERFORM SAVE-PROFILE
                PERFORM PROFILE-RETURN-MENU
            END-IF.
-      * SCRUM-143 - Return to main meny function (can be reused)
-       PROFILE-RETURN-MENU.
+
+      * SCRUM-142 - Search again or return to the logged-in menu
+       PROFILE-SEARCH-RETURN-MENU.
+           MOVE SPACES TO WS-SEARCH-MENU-CHOICE
            PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-SEARCH-MENU-CHOICE = "1"
+               OR WS-SEARCH-MENU-CHOICE = "2"
+               MOVE "1. Search again" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "2. Return to main menu" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "Enter your choice:" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-SEARCH-MENU-CHOICE
+                   IF WS-SEARCH-MENU-CHOICE NOT = "1"
+                       AND WS-SEARCH-MENU-CHOICE NOT = "2"
+                       MOVE "Invalid choice, please try again."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+      * SCRUM-143 - Return to main menu function (can be reused)
+       PROFILE-RETURN-MENU.
+           MOVE SPACES TO WS-PROFILE-MENU-CHOICE
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-PROFILE-MENU-CHOICE = "2"
                MOVE "Press 2 to return to the main menu:"
                    TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                PERFORM READ-NEXT-INPUT
-               IF FUNCTION TRIM(INPUT-LINE) = "2"
-                   EXIT PERFORM
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-PROFILE-MENU-CHOICE
+                   IF WS-PROFILE-MENU-CHOICE NOT = "2"
+                       MOVE "Invalid choice, please try again."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
                END-IF
            END-PERFORM.
 
+      * SCRUM-146 - Validate first and last name search input
+      * Copy of PROMPT-PROFILE-FIELD with a different
+      * error message
+       NAME-INPUT-RECEIVER.
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               MOVE PROFILE-PROMPT TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               IF INPUT-LINE = SPACES
+                   MOVE "Name is required." TO OUTPUT-MESSAGE
+                   PERFORM WRITE-OUTPUT
+               ELSE
+                   IF FUNCTION LENGTH(
+                       FUNCTION TRIM(INPUT-LINE TRAILING)) >
+                       PROFILE-FIELD-LIMIT
+                       MOVE "Character limit exceeded."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   ELSE
+                       EXIT PERFORM
+                   END-IF
+               END-IF
+           END-PERFORM.
        PROMPT-PROFILE-NAME.
            MOVE "Enter First Name:"
                TO PROFILE-PROMPT
