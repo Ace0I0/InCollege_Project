@@ -66,6 +66,8 @@
 
       * Variables for saving searched username
        01  WS-SEARCH-USERNAME       PIC X(20).
+       01  WS-USER-SEARCH-FIRST-NAME  PIC X(50).
+       01  WS-USER-SEARCH-LAST-NAME   PIC X(50).
        01  WS-PASSWORD              PIC X(12).
        01  PASS-WORK                PIC X(250).
        01  ONE-CHAR                 PIC X.
@@ -529,13 +531,7 @@
                                INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "2"
-                           MOVE SPACES TO OUTPUT-MESSAGE
-                           STRING
-                               "Find someone you know is "
-                               "under construction."
-                               DELIMITED BY SIZE
-                               INTO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM USER-SEARCH-NAME
                        WHEN "3"
                            PERFORM SKILLS-MENU
                        WHEN "4"
@@ -556,6 +552,31 @@
                    END-EVALUATE
                END-IF
            END-PERFORM.
+
+      * SCRUM-136 - Prompt for searched first and last name
+      * Moves the user input for both first and last name to the
+      * WS-USER-SEARCH-FIRST-NAME and WS-USER-SEARCH-LAST-NAME variables
+      * So you can use that to search for the profile if it exists.
+       USER-SEARCH-NAME.
+           INITIALIZE WS-USER-SEARCH-FIRST-NAME
+               WS-USER-SEARCH-LAST-NAME
+           MOVE "Enter the first name to search for:"
+               TO PROFILE-PROMPT
+           MOVE 50 TO PROFILE-FIELD-LIMIT
+           PERFORM PROMPT-PROFILE-FIELD
+           IF PROGRAM-DONE = "Y"
+               EXIT PARAGRAPH
+           END-IF
+           MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+               TO WS-USER-SEARCH-FIRST-NAME
+           MOVE "Enter the last name to search for:"
+               TO PROFILE-PROMPT
+           MOVE 50 TO PROFILE-FIELD-LIMIT
+           PERFORM PROMPT-PROFILE-FIELD
+           IF PROGRAM-DONE NOT = "Y"
+               MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                   TO WS-USER-SEARCH-LAST-NAME
+           END-IF.
 
        CHECK-PROFILE.
            MOVE "N" TO PROFILE-STATE
