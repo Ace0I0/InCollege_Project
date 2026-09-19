@@ -1102,10 +1102,11 @@
            END-IF.
 
        SHOW-PROFILE.
+      * Old Header, will remove if needed
            MOVE "------------- My Profile -------------"
                TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
-
+      * Display the new Profile Header for Scrum-127/133
            MOVE FUNCTION CONCATENATE("==== Profile for "
                FUNCTION TRIM(WS-FIRST-NAME TRAILING) " "
                FUNCTION TRIM(WS-LAST-NAME TRAILING))
@@ -1119,6 +1120,7 @@
                FUNCTION TRIM(WS-FIRST-NAME TRAILING) " "
                FUNCTION TRIM(WS-LAST-NAME TRAILING))
                TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
            PERFORM WRITE-OUTPUT
            MOVE FUNCTION CONCATENATE("University: "
                FUNCTION TRIM(WS-PROFILE-UNIVERSITY TRAILING))
