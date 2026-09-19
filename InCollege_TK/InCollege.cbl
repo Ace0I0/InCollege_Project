@@ -63,6 +63,9 @@
        01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
+
+      * Variables for saving searched username
+       01  WS-SEARCH-USERNAME       PIC X(20).
        01  WS-PASSWORD              PIC X(12).
        01  PASS-WORK                PIC X(250).
        01  ONE-CHAR                 PIC X.
@@ -108,6 +111,34 @@
                    15  EDU-DEGREE      PIC X(250).
                    15  EDU-UNIVERSITY  PIC X(250).
                    15  EDU-YEARS       PIC X(250).
+
+      * Added more variables for saving searched profile information
+      * NOTE: Use WS-SEARCH-USERNAME to idenify which profile to search
+      * for.
+       01  WS-SEARCH-PROFILE-DATA.
+           05  WS-SEARCH-ABOUT-ME          PIC X(200).
+           05  WS-SEARCH-FIRST-NAME        PIC X(50).
+           05  WS-SEARCH-LAST-NAME         PIC X(50).
+           05  WS-SEARCH-UNIVERSITY        PIC X(100).
+           05  WS-SEARCH-MAJOR             PIC X(100).
+           05  WS-SEARCH-GRADUATION-YEAR   PIC X(4).
+
+           05  SEARCH-EXPERIENCE-COUNT     PIC 9 VALUE 0.
+
+           05  SEARCH-EXPERIENCE-TABLE.
+               10  SEARCH-EXPERIENCE-ENTRY OCCURS 3 TIMES.
+                   15  SEARCH-EXP-TITLE       PIC X(250).
+                   15  SEARCH-EXP-COMPANY     PIC X(250).
+                   15  SEARCH-EXP-DATES       PIC X(250).
+                   15  SEARCH-EXP-DESCRIPTION PIC X(100).
+
+           05  SEARCH-EDUCATION-COUNT      PIC 9 VALUE 0.
+
+           05  SEARCH-EDUCATION-TABLE.
+               10  SEARCH-EDUCATION-ENTRY OCCURS 3 TIMES.
+                   15  SEARCH-EDU-DEGREE      PIC X(250).
+                   15  SEARCH-EDU-UNIVERSITY  PIC X(250).
+                   15  SEARCH-EDU-YEARS       PIC X(250).
 
        PROCEDURE DIVISION.
 
@@ -631,7 +662,7 @@
                PERFORM SAVE-PROFILE
                PERFORM PROFILE-RETURN-MENU
            END-IF.
-
+      * SCRUM-143 - Return to main meny function (can be reused)
        PROFILE-RETURN-MENU.
            PERFORM UNTIL PROGRAM-DONE = "Y"
                MOVE "Press 2 to return to the main menu:"
@@ -1100,7 +1131,8 @@
            IF PROFILE-STATE = "Y"
                PERFORM CREATE-PROFILE
            END-IF.
-
+      * Show the profile (we can call this same one for view and edit)
+      * Useful for Epic 3
        SHOW-PROFILE.
       * Old Header, will remove if needed
            MOVE "------------- My Profile -------------"
@@ -1176,6 +1208,92 @@
                PERFORM WRITE-OUTPUT
                MOVE FUNCTION CONCATENATE("   Years Attended: "
                    FUNCTION TRIM(EDU-YEARS(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM WRITE-OUTPUT
+           END-PERFORM
+           MOVE "---" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT.
+
+      * SCRUM-138 - Print profile data retrieved by the search routine
+      * Uses the same format as the SHOW-PROFILE routine, 
+      * but uses the search variables defined above in the var seaction
+      * Call file once conditional (found user) is true
+       SHOW-SEARCHED-PROFILE.
+           MOVE "--- Found User Profile ---" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("==== Profile for "
+               FUNCTION TRIM(WS-SEARCH-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-SEARCH-LAST-NAME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Username: "
+               FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Name: "
+               FUNCTION TRIM(WS-SEARCH-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-SEARCH-LAST-NAME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("University: "
+               FUNCTION TRIM(WS-SEARCH-UNIVERSITY TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Major: "
+               FUNCTION TRIM(WS-SEARCH-MAJOR TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Graduation Year: "
+               FUNCTION TRIM(WS-SEARCH-GRADUATION-YEAR TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("About Me: "
+               FUNCTION TRIM(WS-SEARCH-ABOUT-ME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "Experience:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > SEARCH-EXPERIENCE-COUNT
+               MOVE FUNCTION CONCATENATE(IDX ". Title: "
+                   FUNCTION TRIM(SEARCH-EXP-TITLE(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Company: "
+                   FUNCTION TRIM(SEARCH-EXP-COMPANY(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Dates: "
+                   FUNCTION TRIM(SEARCH-EXP-DATES(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Description: "
+                   FUNCTION TRIM(
+                       SEARCH-EXP-DESCRIPTION(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM WRITE-OUTPUT
+           END-PERFORM
+           MOVE "Education:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > SEARCH-EDUCATION-COUNT
+               MOVE FUNCTION CONCATENATE(IDX ". Degree: "
+                   FUNCTION TRIM(SEARCH-EDU-DEGREE(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("   University: "
+                   FUNCTION TRIM(
+                       SEARCH-EDU-UNIVERSITY(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("   Years Attended: "
+                   FUNCTION TRIM(SEARCH-EDU-YEARS(IDX) TRAILING))
                    TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                PERFORM WRITE-OUTPUT
