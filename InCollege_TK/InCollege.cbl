@@ -109,6 +109,11 @@
                    15  EDU-UNIVERSITY  PIC X(250).
                    15  EDU-YEARS       PIC X(250).
 
+       01  WS-SEARCH-USERNAME       PIC X(20).
+       01  WS-SEARCH-FIRST-NAME     PIC X(50).
+       01  WS-SEARCH-LAST-NAME      PIC X(50).
+       01  WS-SEARCH-IDX            PIC 9.
+
        PROCEDURE DIVISION.
 
        MAIN-PROCEDURE.
@@ -288,6 +293,11 @@
        SET-PROFILE-FILENAME.
            MOVE FUNCTION CONCATENATE("Profiles/"
                FUNCTION TRIM(WS-USERNAME TRAILING) ".dat")
+               TO WS-PROFILE-FILENAME.
+
+       SET-SEARCH-PROFILE-FILENAME.
+           MOVE FUNCTION CONCATENATE("Profiles/"
+               FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING) ".dat")
                TO WS-PROFILE-FILENAME.
 
        PROMPT-NEW-USERNAME.
@@ -736,6 +746,38 @@
            IF PROFILE-FILE-STATUS = "00"
                READ PROFILE-FILE
            END-IF.
+
+       SCAN-STORED-NAMES.
+           PERFORM VARYING WS-SEARCH-IDX FROM 1 BY 1
+               UNTIL WS-SEARCH-IDX > ACCOUNT-COUNT
+               IF FUNCTION TRIM(T-USERNAME(WS-SEARCH-IDX) TRAILING) =
+                  FUNCTION TRIM(WS-USERNAME TRAILING)
+                   CONTINUE
+               ELSE
+                   MOVE T-USERNAME(WS-SEARCH-IDX)
+                       TO WS-SEARCH-USERNAME
+                   PERFORM LOAD-SEARCH-NAME
+               END-IF
+           END-PERFORM.
+
+       LOAD-SEARCH-NAME.
+           INITIALIZE WS-SEARCH-FIRST-NAME
+           INITIALIZE WS-SEARCH-LAST-NAME
+           PERFORM SET-SEARCH-PROFILE-FILENAME
+           OPEN INPUT PROFILE-FILE
+           IF PROFILE-FILE-STATUS = "00"
+               PERFORM READ-PROFILE-FIELD
+               PERFORM READ-PROFILE-FIELD
+               IF PROFILE-FILE-STATUS = "00"
+                   MOVE PROFILE-RECORD TO WS-SEARCH-FIRST-NAME
+               END-IF
+               PERFORM READ-PROFILE-FIELD
+               IF PROFILE-FILE-STATUS = "00"
+                   MOVE PROFILE-RECORD TO WS-SEARCH-LAST-NAME
+               END-IF
+               CLOSE PROFILE-FILE
+           END-IF
+           PERFORM SET-PROFILE-FILENAME.
 
        WRITE-PROFILE-FIELD.
            IF PROFILE-FILE-STATUS = "00"
