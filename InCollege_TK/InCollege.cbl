@@ -113,6 +113,9 @@
        01  WS-SEARCH-FIRST-NAME     PIC X(50).
        01  WS-SEARCH-LAST-NAME      PIC X(50).
        01  WS-SEARCH-IDX            PIC 9.
+       01  WS-SEARCH-FULL-NAME      PIC X(250).
+       01  WS-CANDIDATE-FULL-NAME   PIC X(101).
+       01  WS-NAME-FOUND            PIC X.
 
        PROCEDURE DIVISION.
 
@@ -506,13 +509,7 @@
                                INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "2"
-                           MOVE SPACES TO OUTPUT-MESSAGE
-                           STRING
-                               "Find someone you know is "
-                               "under construction."
-                               DELIMITED BY SIZE
-                               INTO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM FIND-SOMEONE
                        WHEN "3"
                            PERFORM SKILLS-MENU
                        WHEN "4"
@@ -747,6 +744,28 @@
                READ PROFILE-FILE
            END-IF.
 
+       FIND-SOMEONE.
+           MOVE SPACES TO OUTPUT-MESSAGE
+           STRING
+               "Please enter the full name of the person "
+               "you are looking for:"
+               DELIMITED BY SIZE
+               INTO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM READ-NEXT-INPUT
+           IF PROGRAM-DONE = "Y"
+               EXIT PARAGRAPH
+           END-IF
+           MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+               TO WS-SEARCH-FULL-NAME
+           MOVE "N" TO WS-NAME-FOUND
+           PERFORM SCAN-STORED-NAMES
+           IF WS-NAME-FOUND NOT = "Y"
+               MOVE "No one by that name could be found."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF.
+
        SCAN-STORED-NAMES.
            PERFORM VARYING WS-SEARCH-IDX FROM 1 BY 1
                UNTIL WS-SEARCH-IDX > ACCOUNT-COUNT
@@ -757,8 +776,23 @@
                    MOVE T-USERNAME(WS-SEARCH-IDX)
                        TO WS-SEARCH-USERNAME
                    PERFORM LOAD-SEARCH-NAME
+                   PERFORM COMPARE-SEARCH-NAME
                END-IF
            END-PERFORM.
+
+       COMPARE-SEARCH-NAME.
+           IF WS-SEARCH-FIRST-NAME = SPACES
+               OR WS-SEARCH-LAST-NAME = SPACES
+               EXIT PARAGRAPH
+           END-IF
+           MOVE FUNCTION CONCATENATE(
+               FUNCTION TRIM(WS-SEARCH-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-SEARCH-LAST-NAME TRAILING))
+               TO WS-CANDIDATE-FULL-NAME
+           IF FUNCTION TRIM(WS-SEARCH-FULL-NAME TRAILING) =
+              FUNCTION TRIM(WS-CANDIDATE-FULL-NAME TRAILING)
+               MOVE "Y" TO WS-NAME-FOUND
+           END-IF.
 
        LOAD-SEARCH-NAME.
            INITIALIZE WS-SEARCH-FIRST-NAME
