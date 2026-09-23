@@ -2,128 +2,13 @@ Welcome to InCollege!
 Log In
 Create New Account
 Enter your choice:
-2
-Please enter your username:
-ElyssaWaite
-Please enter your password:
-Get!good546
-Account created successfully.
-Welcome to InCollege!
-Log In
-Create New Account
-Enter your choice:
 1
 Please enter your username:
-ElyssaWaite
+ProfileTest1
 Please enter your password:
-Get!good546
+Profile123!
 You have successfully logged in.
-Welcome, ElyssaWaite!
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. Create My Profile
-6. Logout
-Enter your choice:
-4
-------------- Create Profile -------------
-Enter First Name:
-Elyssa
-Enter Last Name:
-Waite
-Enter University/College:
-Hillsborough Community College
-Enter Major:
-Computer Science
-Enter Graduation Year (2026-2033):
-2026
-Enter About Me (optional, max 200 chars,enter blank line to skip):
-I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
-Experience: enter ADD or DONE (max 3 entries).
-ADD
-Experience #1 - Title:
-Registered Behavior Technician
-Experience #1 - Company/Organization:
-Brightside ABA
-Experience #1 - Dates:
-August 2024 - Present
-Description (optional, max 100 chars):
-Implemented behavior plans with supervision.
-Experience: enter ADD or DONE (max 3 entries).
-DONE
-Education: enter ADD or DONE (max 3 entries).
-ADD
-Education #1 - Degree:
-Associate in Arts
-Education #1 - University/College:
-Hillsborough Community College
-Education #1 - Years Attended:
-2021 - 2023
-Education: enter ADD or DONE (max 3 entries).
-ADD
-Education #2 - Degree:
-Bachelors of Computer Science
-Education #2 - University/College:
-University of South Florida
-Education #2 - Years Attended:
-2023 - 2027
-Education: enter ADD or DONE (max 3 entries).
-ADD
-Education #3 - Degree:
-Degree in Nothing
-Education #3 - University/College:
-University of Nowhere
-Education #3 - Years Attended:
-2028 - 2029
-Profile saved successfully.
-Press 2 to return to the main menu:
-2
-1. Search for a job
-2. Find someone you know
-3. Learn a new skill
-4. View My Profile
-5. Edit My Profile
-6. Logout
-Enter your choice:
-5
-------------- Edit Profile -------------
-Enter First Name:
-Sam
-Enter Last Name:
-Updated
-Enter University/College:
-New University
-Enter Major:
-Chemistry
-Enter Graduation Year (2026-2033):
-2031
-Enter About Me (optional, max 200 chars,enter blank line to skip):
-Updated about me after edit.
-Experience: enter ADD or DONE (max 3 entries).
-ADD
-Experience #1 - Title:
-Senior Tester
-Experience #1 - Company/Organization:
-NewCo
-Experience #1 - Dates:
-2029-2030
-Description (optional, max 100 chars):
-New description.
-Experience: enter ADD or DONE (max 3 entries).
-DONE
-Education: enter ADD or DONE (max 3 entries).
-ADD
-Education #1 - Degree:
-Bachelor of Science
-Education #1 - University/College:
-New University
-Education #1 - Years Attended:
-2027-2031
-Education: enter ADD or DONE (max 3 entries).
-DONE
-Profile saved successfully.
-Press 2 to return to the main menu:
-2
+Welcome, ProfileTest1!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
@@ -133,28 +18,78 @@ Press 2 to return to the main menu:
 Enter your choice:
 4
 ------------- My Profile -------------
-Username: ElyssaWaite
-Name: Sam Updated
-University: New University
-Major: Chemistry
-Graduation Year: 2031
+==== Profile for John Doe
+Username: ProfileTest1
+Name: John Doe
 
-About Me: Updated about me after edit.
+University: University of South Florida
+Major: Computer Science
+Graduation Year: 2030
+
+About Me: Software developer focused on building reliable applications.
 
 Experience:
-1. Title: Senior Tester
-Company: NewCo
-Dates: 2029-2030
-Description: New description.
+1. Title: Junior Software Developer
+Company: Example Software
+Dates: 2028-2029
+Description: Built new features and improved automated test coverage.
 
 Education:
-1. Degree: Bachelor of Science
-   University: New University
-   Years Attended: 2027-2031
+1. Degree: Associate of Science
+   University: Community College
+   Years Attended: 2024-2026
+
+2. Degree: Bachelor of Science
+   University: University of South Florida
+   Years Attended: 2026-2030
 
 ---
 
 Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+2
+Enter the first name to search for:
+Michael
+Enter the last name to search for:
+Carter
+--- Found User Profile ---
+==== Profile for Michael Carter
+Username: MichaelCarter
+Name: Michael Carter
+
+University: Florida State University
+Major: Information Technology
+Graduation Year: 2028
+
+About Me: Interested in software development and cloud computing.
+
+Experience:
+Education:
+1. Degree: Bachelor of Science
+   University: Florida State University
+   Years Attended: 2024-2028
+
+---
+
+1. Search again
+2. Return to main menu
+Enter your choice:
+1
+Enter the first name to search for:
+Kevin
+Enter the last name to search for:
+Brooks
+No one by that name could be found.
+1. Search again
+2. Return to main menu
+Enter your choice:
 2
 1. Search for a job
 2. Find someone you know

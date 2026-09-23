@@ -1,54 +1,13 @@
-2
-ElyssaWaite
-Get!good546
 1
-ElyssaWaite
-Get!good546
+ProfileTest1
+Profile123!
 4
-Elyssa
-Waite
-Hillsborough Community College
-Computer Science
-2026
-I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
-ADD
-Registered Behavior Technician
-Brightside ABA
-August 2024 - Present
-Implemented behavior plans with supervision.
-DONE
-ADD
-Associate in Arts
-Hillsborough Community College
-2021 - 2023
-ADD
-Bachelors of Computer Science
-University of South Florida
-2023 - 2027
-ADD
-Degree in Nothing
-University of Nowhere
-2028 - 2029
 2
-5
-Sam
-Updated
-New University
-Chemistry
-2031
-Updated about me after edit.
-ADD
-Senior Tester
-NewCo
-2029-2030
-New description.
-DONE
-ADD
-Bachelor of Science
-New University
-2027-2031
-DONE
 2
-4
+Michael
+Carter
+1
+Kevin
+Brooks
 2
 6
