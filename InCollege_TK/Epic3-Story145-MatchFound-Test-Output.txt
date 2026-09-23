@@ -1,0 +1,55 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+ProfileTest1
+Please enter your password:
+Profile123!
+You have successfully logged in.
+Welcome, ProfileTest1!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+2
+Enter the first name to search for:
+Michael
+Enter the last name to search for:
+Carter
+--- Found User Profile ---
+==== Profile for Michael Carter
+Username: MichaelCarter
+Name: Michael Carter
+
+University: Florida State University
+Major: Information Technology
+Graduation Year: 2028
+
+About Me: Interested in software development and cloud computing.
+
+Experience:
+Education:
+1. Degree: Bachelor of Science
+   University: Florida State University
+   Years Attended: 2024-2028
+
+---
+
+1. Search again
+2. Return to main menu
+Enter your choice:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
+--- END_OF_PROGRAM_EXECUTION ---
