@@ -1,0 +1,58 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+ProfileTest1
+Please enter your password:
+Profile123!
+You have successfully logged in.
+Welcome, ProfileTest1!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+4
+------------- My Profile -------------
+==== Profile for John Doe
+Username: ProfileTest1
+Name: John Doe
+
+University: University of South Florida
+Major: Computer Science
+Graduation Year: 2030
+
+About Me: Software developer focused on building reliable applications.
+
+Experience:
+1. Title: Junior Software Developer
+Company: Example Software
+Dates: 2028-2029
+Description: Built new features and improved automated test coverage.
+
+Education:
+1. Degree: Associate of Science
+   University: Community College
+   Years Attended: 2024-2026
+
+2. Degree: Bachelor of Science
+   University: University of South Florida
+   Years Attended: 2026-2030
+
+---
+
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. Logout
+Enter your choice:
+6
+--- END_OF_PROGRAM_EXECUTION ---
