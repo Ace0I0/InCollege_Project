@@ -60,9 +60,16 @@
        01  OUTPUT-MESSAGE           PIC X(300).
        01  INPUT-LINE               PIC X(250).
        01  MENU-CHOICE              PIC X(20).
+       01  WS-SEARCH-MENU-CHOICE    PIC X(20).
+       01  WS-PROFILE-MENU-CHOICE   PIC X(20).
        01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
+
+      * Variables for saving searched username
+       01  WS-SEARCH-USERNAME       PIC X(20).
+       01  WS-USER-SEARCH-FIRST-NAME  PIC X(50).
+       01  WS-USER-SEARCH-LAST-NAME   PIC X(50).
        01  WS-PASSWORD              PIC X(12).
        01  PASS-WORK                PIC X(250).
        01  ONE-CHAR                 PIC X.
@@ -108,6 +115,39 @@
                    15  EDU-DEGREE      PIC X(250).
                    15  EDU-UNIVERSITY  PIC X(250).
                    15  EDU-YEARS       PIC X(250).
+
+       01  WS-SEARCH-IDX            PIC 9.
+       01  WS-SEARCH-FULL-NAME      PIC X(250).
+       01  WS-CANDIDATE-FULL-NAME   PIC X(101).
+       01  WS-NAME-FOUND            PIC X.
+
+      * Added more variables for saving searched profile information
+      * NOTE: Use WS-SEARCH-USERNAME to idenify which profile to search
+      * for.
+       01  WS-SEARCH-PROFILE-DATA.
+           05  WS-SEARCH-ABOUT-ME          PIC X(200).
+           05  WS-SEARCH-FIRST-NAME        PIC X(50).
+           05  WS-SEARCH-LAST-NAME         PIC X(50).
+           05  WS-SEARCH-UNIVERSITY        PIC X(100).
+           05  WS-SEARCH-MAJOR             PIC X(100).
+           05  WS-SEARCH-GRADUATION-YEAR   PIC X(4).
+
+           05  SEARCH-EXPERIENCE-COUNT     PIC 9 VALUE 0.
+
+           05  SEARCH-EXPERIENCE-TABLE.
+               10  SEARCH-EXPERIENCE-ENTRY OCCURS 3 TIMES.
+                   15  SEARCH-EXP-TITLE       PIC X(250).
+                   15  SEARCH-EXP-COMPANY     PIC X(250).
+                   15  SEARCH-EXP-DATES       PIC X(250).
+                   15  SEARCH-EXP-DESCRIPTION PIC X(100).
+
+           05  SEARCH-EDUCATION-COUNT      PIC 9 VALUE 0.
+
+           05  SEARCH-EDUCATION-TABLE.
+               10  SEARCH-EDUCATION-ENTRY OCCURS 3 TIMES.
+                   15  SEARCH-EDU-DEGREE      PIC X(250).
+                   15  SEARCH-EDU-UNIVERSITY  PIC X(250).
+                   15  SEARCH-EDU-YEARS       PIC X(250).
 
        PROCEDURE DIVISION.
 
@@ -278,6 +318,7 @@
 
        CREATE-PROFILE-FILE.
            CALL "CBL_CREATE_DIR" USING Z"Profiles"
+      * Create the Profiles directory if it doesn't exist
                RETURNING OMITTED
            PERFORM SET-PROFILE-FILENAME
            OPEN OUTPUT PROFILE-FILE
@@ -286,8 +327,14 @@
            END-IF.
 
        SET-PROFILE-FILENAME.
+      * Set the profile filename based on the username
            MOVE FUNCTION CONCATENATE("Profiles/"
                FUNCTION TRIM(WS-USERNAME TRAILING) ".dat")
+               TO WS-PROFILE-FILENAME.
+
+       SET-SEARCH-PROFILE-FILENAME.
+           MOVE FUNCTION CONCATENATE("Profiles/"
+               FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING) ".dat")
                TO WS-PROFILE-FILENAME.
 
        PROMPT-NEW-USERNAME.
@@ -496,16 +543,11 @@
                                INTO OUTPUT-MESSAGE
                            PERFORM WRITE-OUTPUT
                        WHEN "2"
-                           MOVE SPACES TO OUTPUT-MESSAGE
-                           STRING
-                               "Find someone you know is "
-                               "under construction."
-                               DELIMITED BY SIZE
-                               INTO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM FIND-SOMEONE
                        WHEN "3"
                            PERFORM SKILLS-MENU
                        WHEN "4"
+      * Check if the profile exists before viewing or creating it
                            IF PROFILE-STATE = "Y"
                                PERFORM VIEW-PROFILE
                            ELSE
@@ -522,6 +564,31 @@
                    END-EVALUATE
                END-IF
            END-PERFORM.
+
+      * SCRUM-136 - Prompt for searched first and last name
+      * Moves the user input for both first and last name to the
+      * WS-USER-SEARCH-FIRST-NAME and WS-USER-SEARCH-LAST-NAME variables
+      * So you can use that to search for the profile if it exists.
+       USER-SEARCH-NAME.
+           INITIALIZE WS-USER-SEARCH-FIRST-NAME
+               WS-USER-SEARCH-LAST-NAME
+           MOVE "Enter the first name to search for:"
+               TO PROFILE-PROMPT
+           MOVE 50 TO PROFILE-FIELD-LIMIT
+           PERFORM NAME-INPUT-RECEIVER
+           IF PROGRAM-DONE = "Y"
+               EXIT PARAGRAPH
+           END-IF
+           MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+               TO WS-USER-SEARCH-FIRST-NAME
+           MOVE "Enter the last name to search for:"
+               TO PROFILE-PROMPT
+           MOVE 50 TO PROFILE-FIELD-LIMIT
+           PERFORM NAME-INPUT-RECEIVER
+           IF PROGRAM-DONE NOT = "Y"
+               MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                   TO WS-USER-SEARCH-LAST-NAME
+           END-IF.
 
        CHECK-PROFILE.
            MOVE "N" TO PROFILE-STATE
@@ -629,17 +696,75 @@
                PERFORM PROFILE-RETURN-MENU
            END-IF.
 
-       PROFILE-RETURN-MENU.
+      * SCRUM-142 - Search again or return to the logged-in menu
+       PROFILE-SEARCH-RETURN-MENU.
+           MOVE SPACES TO WS-SEARCH-MENU-CHOICE
            PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-SEARCH-MENU-CHOICE = "1"
+               OR WS-SEARCH-MENU-CHOICE = "2"
+               MOVE "1. Search again" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "2. Return to main menu" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "Enter your choice:" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-SEARCH-MENU-CHOICE
+                   IF WS-SEARCH-MENU-CHOICE NOT = "1"
+                       AND WS-SEARCH-MENU-CHOICE NOT = "2"
+                       MOVE "Invalid choice, please try again."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+      * SCRUM-143 - Return to main menu function (can be reused)
+       PROFILE-RETURN-MENU.
+           MOVE SPACES TO WS-PROFILE-MENU-CHOICE
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-PROFILE-MENU-CHOICE = "2"
                MOVE "Press 2 to return to the main menu:"
                    TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                PERFORM READ-NEXT-INPUT
-               IF FUNCTION TRIM(INPUT-LINE) = "2"
-                   EXIT PERFORM
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-PROFILE-MENU-CHOICE
+                   IF WS-PROFILE-MENU-CHOICE NOT = "2"
+                       MOVE "Invalid choice, please try again."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   END-IF
                END-IF
            END-PERFORM.
 
+      * SCRUM-146 - Validate first and last name search input
+      * Copy of PROMPT-PROFILE-FIELD with a different
+      * error message
+       NAME-INPUT-RECEIVER.
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               MOVE PROFILE-PROMPT TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE = "Y" EXIT PERFORM END-IF
+               IF INPUT-LINE = SPACES
+                   MOVE "Name is required." TO OUTPUT-MESSAGE
+                   PERFORM WRITE-OUTPUT
+               ELSE
+                   IF FUNCTION LENGTH(
+                       FUNCTION TRIM(INPUT-LINE TRAILING)) >
+                       PROFILE-FIELD-LIMIT
+                       MOVE "Character limit exceeded."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   ELSE
+                       EXIT PERFORM
+                   END-IF
+               END-IF
+           END-PERFORM.
        PROMPT-PROFILE-NAME.
            MOVE "Enter First Name:"
                TO PROFILE-PROMPT
@@ -736,6 +861,117 @@
            IF PROFILE-FILE-STATUS = "00"
                READ PROFILE-FILE
            END-IF.
+
+       FIND-SOMEONE.
+           MOVE "1" TO WS-SEARCH-MENU-CHOICE
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-SEARCH-MENU-CHOICE = "2"
+               PERFORM USER-SEARCH-NAME
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION CONCATENATE(
+                       FUNCTION TRIM(
+                           WS-USER-SEARCH-FIRST-NAME TRAILING) " "
+                       FUNCTION TRIM(
+                           WS-USER-SEARCH-LAST-NAME TRAILING))
+                       TO WS-SEARCH-FULL-NAME
+                   MOVE "N" TO WS-NAME-FOUND
+                   PERFORM SCAN-STORED-NAMES
+                   IF WS-NAME-FOUND NOT = "Y"
+                       MOVE "No one by that name could be found."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                   ELSE
+                       PERFORM SHOW-SEARCHED-PROFILE
+                   END-IF
+                   PERFORM PROFILE-SEARCH-RETURN-MENU
+               END-IF
+           END-PERFORM.
+
+       SCAN-STORED-NAMES.
+           PERFORM VARYING WS-SEARCH-IDX FROM 1 BY 1
+               UNTIL WS-SEARCH-IDX > ACCOUNT-COUNT
+               OR WS-NAME-FOUND = "Y"
+               IF FUNCTION TRIM(T-USERNAME(WS-SEARCH-IDX) TRAILING) =
+                  FUNCTION TRIM(WS-USERNAME TRAILING)
+                   CONTINUE
+               ELSE
+                   MOVE T-USERNAME(WS-SEARCH-IDX)
+                       TO WS-SEARCH-USERNAME
+                   PERFORM LOAD-SEARCH-NAME
+                   PERFORM COMPARE-SEARCH-NAME
+               END-IF
+           END-PERFORM.
+
+       COMPARE-SEARCH-NAME.
+           IF WS-SEARCH-FIRST-NAME = SPACES
+               OR WS-SEARCH-LAST-NAME = SPACES
+               EXIT PARAGRAPH
+           END-IF
+           MOVE FUNCTION CONCATENATE(
+               FUNCTION TRIM(WS-SEARCH-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-SEARCH-LAST-NAME TRAILING))
+               TO WS-CANDIDATE-FULL-NAME
+           IF FUNCTION TRIM(WS-SEARCH-FULL-NAME TRAILING) =
+              FUNCTION TRIM(WS-CANDIDATE-FULL-NAME TRAILING)
+               MOVE "Y" TO WS-NAME-FOUND
+           END-IF.
+
+       LOAD-SEARCH-NAME.
+           INITIALIZE WS-SEARCH-PROFILE-DATA
+           PERFORM SET-SEARCH-PROFILE-FILENAME
+           OPEN INPUT PROFILE-FILE
+           IF PROFILE-FILE-STATUS NOT = "00"
+               PERFORM SET-PROFILE-FILENAME
+               EXIT PARAGRAPH
+           END-IF
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-SEARCH-ABOUT-ME
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-SEARCH-FIRST-NAME
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-SEARCH-LAST-NAME
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-SEARCH-UNIVERSITY
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-SEARCH-MAJOR
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO WS-SEARCH-GRADUATION-YEAR
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO SEARCH-EXPERIENCE-COUNT
+           PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > 3
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EXP-TITLE(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EXP-COMPANY(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EXP-DATES(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EXP-DESCRIPTION(IDX)
+           END-PERFORM
+           PERFORM READ-PROFILE-FIELD
+           MOVE PROFILE-RECORD TO SEARCH-EDUCATION-COUNT
+           PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > 3
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EDU-DEGREE(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EDU-UNIVERSITY(IDX)
+               PERFORM READ-PROFILE-FIELD
+               MOVE PROFILE-RECORD TO SEARCH-EDU-YEARS(IDX)
+           END-PERFORM
+           IF PROFILE-FILE-STATUS NOT = "00"
+               INITIALIZE WS-SEARCH-PROFILE-DATA
+           END-IF
+           CLOSE PROFILE-FILE
+           IF SEARCH-EXPERIENCE-COUNT IS NOT NUMERIC
+               OR SEARCH-EDUCATION-COUNT IS NOT NUMERIC
+               INITIALIZE WS-SEARCH-PROFILE-DATA
+           ELSE
+               IF SEARCH-EXPERIENCE-COUNT > 3
+                   OR SEARCH-EDUCATION-COUNT > 3
+                   INITIALIZE WS-SEARCH-PROFILE-DATA
+               END-IF
+           END-IF
+           PERFORM SET-PROFILE-FILENAME.
 
        WRITE-PROFILE-FIELD.
            IF PROFILE-FILE-STATUS = "00"
@@ -1098,8 +1334,17 @@
                PERFORM CREATE-PROFILE
            END-IF.
 
+      * Show the profile (we can call this same one for view and edit)
+      * Useful for Epic 3
        SHOW-PROFILE.
+      * Old Header, will remove if needed
            MOVE "------------- My Profile -------------"
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+      * Display the new Profile Header for Scrum-127/133
+           MOVE FUNCTION CONCATENATE("==== Profile for "
+               FUNCTION TRIM(WS-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-LAST-NAME TRAILING))
                TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            MOVE FUNCTION CONCATENATE("Username: "
@@ -1110,6 +1355,7 @@
                FUNCTION TRIM(WS-FIRST-NAME TRAILING) " "
                FUNCTION TRIM(WS-LAST-NAME TRAILING))
                TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
            PERFORM WRITE-OUTPUT
            MOVE FUNCTION CONCATENATE("University: "
                FUNCTION TRIM(WS-PROFILE-UNIVERSITY TRAILING))
@@ -1165,6 +1411,92 @@
                PERFORM WRITE-OUTPUT
                MOVE FUNCTION CONCATENATE("   Years Attended: "
                    FUNCTION TRIM(EDU-YEARS(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM WRITE-OUTPUT
+           END-PERFORM
+           MOVE "---" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT.
+
+      * SCRUM-138 - Print profile data retrieved by the search routine
+      * Uses the same format as the SHOW-PROFILE routine,
+      * but uses the search variables defined above in the var seaction
+      * Call file once conditional (found user) is true
+       SHOW-SEARCHED-PROFILE.
+           MOVE "--- Found User Profile ---" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("==== Profile for "
+               FUNCTION TRIM(WS-SEARCH-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-SEARCH-LAST-NAME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Username: "
+               FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Name: "
+               FUNCTION TRIM(WS-SEARCH-FIRST-NAME TRAILING) " "
+               FUNCTION TRIM(WS-SEARCH-LAST-NAME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("University: "
+               FUNCTION TRIM(WS-SEARCH-UNIVERSITY TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Major: "
+               FUNCTION TRIM(WS-SEARCH-MAJOR TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("Graduation Year: "
+               FUNCTION TRIM(WS-SEARCH-GRADUATION-YEAR TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE FUNCTION CONCATENATE("About Me: "
+               FUNCTION TRIM(WS-SEARCH-ABOUT-ME TRAILING))
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM WRITE-OUTPUT
+           MOVE "Experience:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > SEARCH-EXPERIENCE-COUNT
+               MOVE FUNCTION CONCATENATE(IDX ". Title: "
+                   FUNCTION TRIM(SEARCH-EXP-TITLE(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Company: "
+                   FUNCTION TRIM(SEARCH-EXP-COMPANY(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Dates: "
+                   FUNCTION TRIM(SEARCH-EXP-DATES(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("Description: "
+                   FUNCTION TRIM(
+                       SEARCH-EXP-DESCRIPTION(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM WRITE-OUTPUT
+           END-PERFORM
+           MOVE "Education:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > SEARCH-EDUCATION-COUNT
+               MOVE FUNCTION CONCATENATE(IDX ". Degree: "
+                   FUNCTION TRIM(SEARCH-EDU-DEGREE(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("   University: "
+                   FUNCTION TRIM(
+                       SEARCH-EDU-UNIVERSITY(IDX) TRAILING))
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE FUNCTION CONCATENATE("   Years Attended: "
+                   FUNCTION TRIM(SEARCH-EDU-YEARS(IDX) TRAILING))
                    TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                PERFORM WRITE-OUTPUT
