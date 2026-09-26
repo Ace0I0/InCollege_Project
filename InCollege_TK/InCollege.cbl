@@ -102,6 +102,8 @@
                10  T-CONN-STATUS    PIC X.
 
        01  IDX                      PIC 9.
+       01  WS-IDX               PIC 9(4).
+       01  WS-PENDING-COUNT      PIC 9(4).
        01  WS-CONN-IDX              PIC 99.
        01  CHAR-IDX                 PIC 9(3).
        01  PASS-LEN                 PIC 9(3).
@@ -435,6 +437,36 @@
                MOVE "N" TO WS-REQUEST-OK
            END-IF.
 
+       PENDING-REQUESTS.
+           MOVE 0 TO WS-PENDING-COUNT
+           MOVE "Pending Connection Requests:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+
+           PERFORM VARYING WS-IDX FROM 1 BY 1
+               UNTIL WS-IDX > CONNECTION-COUNT
+
+               IF T-CONN-RECIPIENT(WS-IDX) = WS-USERNAME
+                   AND T-CONN-STATUS(WS-IDX) = "P"
+
+                   ADD 1 TO WS-PENDING-COUNT
+                   STRING
+                       WS-PENDING-COUNT     DELIMITED BY SIZE
+                       ". Request from: "   DELIMITED BY SIZE
+                       T-CONN-SENDER(WS-IDX) DELIMITED BY SIZE
+                       INTO OUTPUT-MESSAGE
+                   END-STRING
+                   PERFORM WRITE-OUTPUT
+
+               END-IF
+
+           END-PERFORM
+
+           IF WS-PENDING-COUNT = 0
+               MOVE "No pending requests found."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF.
+
        SHOW-WELCOME-MENU.
            MOVE "Welcome to InCollege!" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
@@ -704,7 +736,9 @@
                    MOVE "4. Create My Profile" TO OUTPUT-MESSAGE
                END-IF
                PERFORM WRITE-OUTPUT
-               MOVE "6. Logout" TO OUTPUT-MESSAGE
+               MOVE "6. View Connection Requests" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "7. Logout" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
@@ -737,6 +771,8 @@
                        WHEN "5"
                            PERFORM EDIT-PROFILE
                        WHEN "6"
+                           PERFORM PENDING-REQUESTS
+                       WHEN "7"
                            MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
