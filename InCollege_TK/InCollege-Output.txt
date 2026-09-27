@@ -28,4 +28,51 @@ Pending Connection Requests:
 6. View Connection Requests
 7. Logout
 Enter your choice:
+2
+Enter the first name to search for:
+Sarah
+Enter the last name to search for:
+Johnson
+--- Found User Profile ---
+==== Profile for Sarah Johnson
+Username: SarahJohnson
+Name: Sarah Johnson
+
+University: University of Central Florida
+Major: Computer Engineering
+Graduation Year: 2027
+
+About Me: Interested in embedded systems and robotics.
+
+Experience:
+1. Title: Engineering Intern
+Company: TechWorks
+Dates: Summer 2026
+Description: Assisted with hardware testing and software development.
+
+Education:
+1. Degree: Bachelor of Science
+   University: University of Central Florida
+   Years Attended: 2023-2027
+
+---
+
+1. Send a connection request
+2. Do not send a request
+Enter your choice:
+1
+Connection request sent.
+1. Search again
+2. Return to main menu
+Enter your choice:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. Logout
+Enter your choice:
+7
 --- END_OF_PROGRAM_EXECUTION ---
