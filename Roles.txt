@@ -1,10 +1,10 @@
 CEN4020 - Team Kansas
-Epic #2: Profile Management, Part 2
+Epic #4: Connection Requests
 
-Week 2 Roles
+Week 4 Roles
 
-Benjamin Walker - Scrum Master
-Rafael Velecela - Developer #1
-Adil Vellappillil Biju - Developer #2
-Shubhi Verma - Tester #1
-Elyssa Waite-Ulett - Tester #2
+Shubhi Verma - Scrum Master
+Elyssa Waite-Ulett  - Developer #1
+Benjamin Walker - Developer #2
+Rafael Velecela - Tester #1
+Adil Vellappillil Biju - Tester #2
