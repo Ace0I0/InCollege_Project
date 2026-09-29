@@ -26,6 +26,11 @@
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS PROFILE-FILE-STATUS.
 
+           SELECT CONNECTION-FILE
+               ASSIGN TO "connections.dat"
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS CONNECTION-FILE-STATUS.
+
        DATA DIVISION.
        FILE SECTION.
 
@@ -43,12 +48,19 @@
        FD  PROFILE-FILE.
        01  PROFILE-RECORD           PIC X(250).
 
+       FD  CONNECTION-FILE.
+       01  CONNECTION-RECORD.
+           05  CONN-SENDER          PIC X(20).
+           05  CONN-RECIPIENT       PIC X(20).
+           05  CONN-STATUS          PIC X.
+
        WORKING-STORAGE SECTION.
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
        01  ACCOUNT-FILE-STATUS      PIC XX.
        01  PROFILE-FILE-STATUS      PIC XX.
+       01  CONNECTION-FILE-STATUS   PIC XX.
        01  WS-PROFILE-FILENAME      PIC X(128).
 
        01  PROGRAM-DONE             PIC X VALUE "N".
@@ -62,6 +74,8 @@
        01  MENU-CHOICE              PIC X(20).
        01  WS-SEARCH-MENU-CHOICE    PIC X(20).
        01  WS-PROFILE-MENU-CHOICE   PIC X(20).
+       01  WS-SEND-CHOICE           PIC X(20).
+       01  WS-REQUEST-OK            PIC X.
        01  PROFILE-STATE            PIC X.
 
        01  WS-USERNAME              PIC X(20).
@@ -80,7 +94,17 @@
                10  T-USERNAME       PIC X(20).
                10  T-PASSWORD       PIC X(12).
 
+       01  CONNECTION-COUNT         PIC 99 VALUE 0.
+       01  CONNECTION-TABLE.
+           05  CONNECTION-ENTRY OCCURS 20 TIMES.
+               10  T-CONN-SENDER    PIC X(20).
+               10  T-CONN-RECIPIENT PIC X(20).
+               10  T-CONN-STATUS    PIC X.
+
        01  IDX                      PIC 9.
+       01  WS-IDX               PIC 9(4).
+       01  WS-PENDING-COUNT      PIC 9(4).
+       01  WS-CONN-IDX              PIC 99.
        01  CHAR-IDX                 PIC 9(3).
        01  PASS-LEN                 PIC 9(3).
        01  HAS-UPPER                PIC 9.
@@ -155,6 +179,7 @@
            PERFORM OPEN-INPUT-FILE
            PERFORM OPEN-OUTPUT-FILE
            PERFORM LOAD-ACCOUNTS
+           PERFORM LOAD-CONNECTIONS
 
            PERFORM UNTIL PROGRAM-DONE = "Y"
                PERFORM SHOW-WELCOME-MENU
@@ -180,6 +205,7 @@
            MOVE "--- END_OF_PROGRAM_EXECUTION ---" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
            PERFORM SAVE-ACCOUNTS
+           PERFORM SAVE-CONNECTIONS
            PERFORM CLOSE-INPUT-FILE
            PERFORM CLOSE-OUTPUT-FILE
            STOP RUN.
@@ -253,6 +279,193 @@
                END-PERFORM
            END-IF
            CLOSE ACCOUNT-FILE.
+
+       LOAD-CONNECTIONS.
+           MOVE 0 TO CONNECTION-COUNT
+           OPEN INPUT CONNECTION-FILE
+           IF CONNECTION-FILE-STATUS = "00"
+               PERFORM UNTIL CONNECTION-FILE-STATUS NOT = "00"
+                   READ CONNECTION-FILE
+                       AT END
+                           MOVE "10" TO CONNECTION-FILE-STATUS
+                       NOT AT END
+                           IF CONNECTION-COUNT < 20
+                               ADD 1 TO CONNECTION-COUNT
+                               MOVE CONN-SENDER
+                                   TO T-CONN-SENDER(CONNECTION-COUNT)
+                               MOVE CONN-RECIPIENT
+                                   TO T-CONN-RECIPIENT(CONNECTION-COUNT)
+                               MOVE CONN-STATUS
+                                   TO T-CONN-STATUS(CONNECTION-COUNT)
+                           END-IF
+                   END-READ
+               END-PERFORM
+               CLOSE CONNECTION-FILE
+           END-IF.
+
+       SAVE-CONNECTIONS.
+           OPEN OUTPUT CONNECTION-FILE
+           IF CONNECTION-FILE-STATUS = "00"
+               PERFORM VARYING WS-CONN-IDX FROM 1 BY 1
+                   UNTIL WS-CONN-IDX > CONNECTION-COUNT
+                   MOVE T-CONN-SENDER(WS-CONN-IDX) TO CONN-SENDER
+                   MOVE T-CONN-RECIPIENT(WS-CONN-IDX) TO CONN-RECIPIENT
+                   MOVE T-CONN-STATUS(WS-CONN-IDX) TO CONN-STATUS
+                   WRITE CONNECTION-RECORD
+               END-PERFORM
+           END-IF
+           CLOSE CONNECTION-FILE.
+
+       PROMPT-SEND-CONNECTION.
+           MOVE SPACES TO WS-SEND-CHOICE
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-SEND-CHOICE = "1"
+               OR WS-SEND-CHOICE = "2"
+               MOVE "1. Send a connection request" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "2. Do not send a request" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "Enter your choice:" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-SEND-CHOICE
+                   IF WS-SEND-CHOICE = "1"
+                       PERFORM SEND-CONNECTION-REQUEST
+                   ELSE
+                       IF WS-SEND-CHOICE NOT = "2"
+                           MOVE "Invalid choice, please try again."
+                               TO OUTPUT-MESSAGE
+                           PERFORM WRITE-OUTPUT
+                       END-IF
+                   END-IF
+               END-IF
+           END-PERFORM.
+
+       SEND-CONNECTION-REQUEST.
+           PERFORM CHECK-CONNECTION-RULES
+           IF WS-REQUEST-OK = "Y"
+               ADD 1 TO CONNECTION-COUNT
+               MOVE WS-USERNAME
+                   TO T-CONN-SENDER(CONNECTION-COUNT)
+               MOVE WS-SEARCH-USERNAME
+                   TO T-CONN-RECIPIENT(CONNECTION-COUNT)
+               MOVE "P" TO T-CONN-STATUS(CONNECTION-COUNT)
+               PERFORM SAVE-CONNECTIONS
+               MOVE "Connection request sent." TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF.
+
+       CHECK-CONNECTION-RULES.
+           MOVE "Y" TO WS-REQUEST-OK
+           PERFORM VARYING WS-CONN-IDX FROM 1 BY 1
+               UNTIL WS-CONN-IDX > CONNECTION-COUNT
+               OR WS-REQUEST-OK = "N"
+               IF T-CONN-STATUS(WS-CONN-IDX) = "C"
+                   IF FUNCTION TRIM(
+                      T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+                      AND FUNCTION TRIM(
+                      T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                       MOVE
+                           "You are already connected with this user."
+                           TO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                       MOVE "N" TO WS-REQUEST-OK
+                   ELSE
+                       IF FUNCTION TRIM(
+                          T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                          FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                          AND FUNCTION TRIM(
+                          T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                          FUNCTION TRIM(WS-USERNAME TRAILING)
+                           MOVE
+                           "You are already connected with this user."
+                               TO OUTPUT-MESSAGE
+                           PERFORM WRITE-OUTPUT
+                           MOVE "N" TO WS-REQUEST-OK
+                       END-IF
+                   END-IF
+               END-IF
+               IF WS-REQUEST-OK = "Y"
+                   AND T-CONN-STATUS(WS-CONN-IDX) = "P"
+                   IF FUNCTION TRIM(
+                      T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                      AND FUNCTION TRIM(
+                      T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+                       MOVE SPACES TO OUTPUT-MESSAGE
+                       STRING
+                           "This user has already sent you a "
+                           "connection request."
+                           DELIMITED BY SIZE
+                           INTO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                       MOVE "N" TO WS-REQUEST-OK
+                   END-IF
+               END-IF
+               IF WS-REQUEST-OK = "Y"
+                   AND T-CONN-STATUS(WS-CONN-IDX) = "P"
+                   IF FUNCTION TRIM(
+                      T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+                      AND FUNCTION TRIM(
+                      T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                       MOVE SPACES TO OUTPUT-MESSAGE
+                       STRING
+                           "You have already sent a connection "
+                           "request to this user."
+                           DELIMITED BY SIZE
+                           INTO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                       MOVE "N" TO WS-REQUEST-OK
+                   END-IF
+               END-IF
+           END-PERFORM
+           IF WS-REQUEST-OK = "Y"
+               AND CONNECTION-COUNT >= 20
+               MOVE SPACES TO OUTPUT-MESSAGE
+               STRING
+                   "No more connection requests can be stored."
+                   DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "N" TO WS-REQUEST-OK
+           END-IF.
+
+       PENDING-REQUESTS.
+           MOVE 0 TO WS-PENDING-COUNT
+           MOVE "Pending Connection Requests:" TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
+
+           PERFORM VARYING WS-IDX FROM 1 BY 1
+               UNTIL WS-IDX > CONNECTION-COUNT
+
+               IF T-CONN-RECIPIENT(WS-IDX) = WS-USERNAME
+                   AND T-CONN-STATUS(WS-IDX) = "P"
+
+                   ADD 1 TO WS-PENDING-COUNT
+                   STRING
+                       WS-PENDING-COUNT     DELIMITED BY SIZE
+                       ". Request from: "   DELIMITED BY SIZE
+                       T-CONN-SENDER(WS-IDX) DELIMITED BY SIZE
+                       INTO OUTPUT-MESSAGE
+                   END-STRING
+                   PERFORM WRITE-OUTPUT
+
+               END-IF
+
+           END-PERFORM
+
+           IF WS-PENDING-COUNT = 0
+               MOVE "No pending requests found."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF.
 
        SHOW-WELCOME-MENU.
            MOVE "Welcome to InCollege!" TO OUTPUT-MESSAGE
@@ -523,7 +736,9 @@
                    MOVE "4. Create My Profile" TO OUTPUT-MESSAGE
                END-IF
                PERFORM WRITE-OUTPUT
-               MOVE "6. Logout" TO OUTPUT-MESSAGE
+               MOVE "6. View Connection Requests" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "7. Logout" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
@@ -556,6 +771,8 @@
                        WHEN "5"
                            PERFORM EDIT-PROFILE
                        WHEN "6"
+                           PERFORM PENDING-REQUESTS
+                       WHEN "7"
                            MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
@@ -882,6 +1099,7 @@
                        PERFORM WRITE-OUTPUT
                    ELSE
                        PERFORM SHOW-SEARCHED-PROFILE
+                       PERFORM PROMPT-SEND-CONNECTION
                    END-IF
                    PERFORM PROFILE-SEARCH-RETURN-MENU
                END-IF
