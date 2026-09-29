@@ -1,0 +1,34 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+DavidMiller
+Please enter your password:
+David123!
+You have successfully logged in.
+Welcome, DavidMiller!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. Logout
+Enter your choice:
+6
+Pending Connection Requests:
+0001. Request from: ElyssaWaite
+0002. Request from: SarahJohnson
+0003. Request from: MichaelCarter
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. Logout
+Enter your choice:
+7
+--- END_OF_PROGRAM_EXECUTION ---
