@@ -88,9 +88,9 @@
        01  PASS-WORK                PIC X(250).
        01  ONE-CHAR                 PIC X.
 
-       01  ACCOUNT-COUNT            PIC 9 VALUE 0.
+       01  ACCOUNT-COUNT            PIC 99 VALUE 0.
        01  ACCOUNT-TABLE.
-           05  ACCOUNT-ENTRY OCCURS 5 TIMES.
+           05  ACCOUNT-ENTRY OCCURS 10 TIMES.
                10  T-USERNAME       PIC X(20).
                10  T-PASSWORD       PIC X(12).
 
@@ -101,10 +101,14 @@
                10  T-CONN-RECIPIENT PIC X(20).
                10  T-CONN-STATUS    PIC X.
 
-       01  IDX                      PIC 9.
-       01  WS-IDX               PIC 9(4).
-       01  WS-PENDING-COUNT      PIC 9(4).
+       01  IDX                      PIC 99.
+       01  WS-IDX                   PIC 9(2).
+       01  WS-PENDING-COUNT         PIC 9(2).
        01  WS-CONN-IDX              PIC 99.
+       01  WS-REQUEST-FOUND      PIC X(1).
+       01  WS-PENDING-INDEX    OCCURS 20 TIMES PIC 9(4).
+       01  WS-PENDING-CHOICE   PIC 9(2).
+       01  WS-PENDING-ACTION   PIC X(1).
        01  CHAR-IDX                 PIC 9(3).
        01  PASS-LEN                 PIC 9(3).
        01  HAS-UPPER                PIC 9.
@@ -140,7 +144,7 @@
                    15  EDU-UNIVERSITY  PIC X(250).
                    15  EDU-YEARS       PIC X(250).
 
-       01  WS-SEARCH-IDX            PIC 9.
+       01  WS-SEARCH-IDX            PIC 99.
        01  WS-SEARCH-FULL-NAME      PIC X(250).
        01  WS-CANDIDATE-FULL-NAME   PIC X(101).
        01  WS-NAME-FOUND            PIC X.
@@ -256,7 +260,7 @@
                        AT END
                            MOVE "10" TO ACCOUNT-FILE-STATUS
                        NOT AT END
-                           IF ACCOUNT-COUNT < 5
+                           IF ACCOUNT-COUNT < 10
                                ADD 1 TO ACCOUNT-COUNT
                                MOVE ACC-USERNAME
                                    TO T-USERNAME(ACCOUNT-COUNT)
@@ -425,6 +429,24 @@
                        MOVE "N" TO WS-REQUEST-OK
                    END-IF
                END-IF
+               IF WS-REQUEST-OK = "Y"
+                   AND T-CONN-STATUS(WS-CONN-IDX) = "D"
+                   IF FUNCTION TRIM(
+                      T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+                      AND FUNCTION TRIM(
+                      T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                       MOVE SPACES TO OUTPUT-MESSAGE
+                       STRING
+                           "This user has already rejected your "
+                           "connection request."
+                           DELIMITED BY SIZE
+                           INTO OUTPUT-MESSAGE
+                       PERFORM WRITE-OUTPUT
+                       MOVE "N" TO WS-REQUEST-OK
+                   END-IF
+               END-IF
            END-PERFORM
            IF WS-REQUEST-OK = "Y"
                AND CONNECTION-COUNT >= 20
@@ -449,9 +471,10 @@
                    AND T-CONN-STATUS(WS-IDX) = "P"
 
                    ADD 1 TO WS-PENDING-COUNT
+                   MOVE WS-IDX TO WS-PENDING-INDEX(WS-PENDING-COUNT)
                    STRING
-                       WS-PENDING-COUNT     DELIMITED BY SIZE
-                       ". Request from: "   DELIMITED BY SIZE
+                       WS-PENDING-COUNT      DELIMITED BY SIZE
+                       ". Request from: "    DELIMITED BY SIZE
                        T-CONN-SENDER(WS-IDX) DELIMITED BY SIZE
                        INTO OUTPUT-MESSAGE
                    END-STRING
@@ -463,6 +486,128 @@
 
            IF WS-PENDING-COUNT = 0
                MOVE "No pending requests found."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           ELSE
+               MOVE SPACES TO OUTPUT-MESSAGE
+               STRING
+                   "Enter the number of a request to respond to "
+                   "(0 to cancel): "
+                   DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                   TO WS-PENDING-CHOICE
+
+               IF WS-PENDING-CHOICE > 0
+                   AND WS-PENDING-CHOICE <= WS-PENDING-COUNT
+
+                   MOVE WS-PENDING-INDEX(WS-PENDING-CHOICE)
+                       TO WS-CONN-IDX
+                   MOVE T-CONN-SENDER(WS-CONN-IDX)
+                       TO WS-SEARCH-USERNAME
+
+                   MOVE "Enter A to Accept or R to Reject: "
+                       TO OUTPUT-MESSAGE
+                   PERFORM WRITE-OUTPUT
+                   PERFORM READ-NEXT-INPUT
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-PENDING-ACTION
+
+                   EVALUATE WS-PENDING-ACTION
+                       WHEN "A"
+                       WHEN "a"
+                           PERFORM ACCEPT-CONNECTION-REQUEST
+                       WHEN "R"
+                       WHEN "r"
+                           PERFORM REJECT-CONNECTION-REQUEST
+                       WHEN OTHER
+                           MOVE "Invalid option. No action taken."
+                               TO OUTPUT-MESSAGE
+                           PERFORM WRITE-OUTPUT
+                   END-EVALUATE
+
+               END-IF
+           END-IF.
+
+
+      * updates connection request status to "c" if accepted.
+       ACCEPT-CONNECTION-REQUEST.
+           MOVE "N" TO WS-REQUEST-FOUND
+           PERFORM VARYING WS-CONN-IDX FROM 1 BY 1
+               UNTIL WS-CONN-IDX > CONNECTION-COUNT
+               OR WS-REQUEST-FOUND = "Y"
+
+               IF T-CONN-STATUS(WS-CONN-IDX) = "P"
+                   AND FUNCTION TRIM(
+                      T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                   AND FUNCTION TRIM(
+                      T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+
+                   MOVE "C" TO T-CONN-STATUS(WS-CONN-IDX)
+                   MOVE "Y" TO WS-REQUEST-FOUND
+
+               END-IF
+
+           END-PERFORM
+
+           IF WS-REQUEST-FOUND = "Y"
+               PERFORM SAVE-CONNECTIONS
+               MOVE SPACES TO OUTPUT-MESSAGE
+               STRING
+                   "You are now connected with "
+                   DELIMITED BY SIZE
+                   FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                   DELIMITED BY SIZE
+                   "."
+                   DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           ELSE
+               MOVE "No pending request found from this user."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF.
+
+      * updates connection request status to "d" if rejected.
+       REJECT-CONNECTION-REQUEST.
+           MOVE "N" TO WS-REQUEST-FOUND
+           PERFORM VARYING WS-CONN-IDX FROM 1 BY 1
+               UNTIL WS-CONN-IDX > CONNECTION-COUNT
+               OR WS-REQUEST-FOUND = "Y"
+
+               IF T-CONN-STATUS(WS-CONN-IDX) = "P"
+                   AND FUNCTION TRIM(
+                      T-CONN-SENDER(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                   AND FUNCTION TRIM(
+                      T-CONN-RECIPIENT(WS-CONN-IDX) TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+
+                   MOVE "D" TO T-CONN-STATUS(WS-CONN-IDX)
+                   MOVE "Y" TO WS-REQUEST-FOUND
+
+               END-IF
+
+           END-PERFORM
+
+           IF WS-REQUEST-FOUND = "Y"
+               PERFORM SAVE-CONNECTIONS
+               MOVE SPACES TO OUTPUT-MESSAGE
+               STRING
+                   "Connection request from "
+                   DELIMITED BY SIZE
+                   FUNCTION TRIM(WS-SEARCH-USERNAME TRAILING)
+                   DELIMITED BY SIZE
+                   " has been declined."
+                   DELIMITED BY SIZE
+                   INTO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           ELSE
+               MOVE "No pending request found from this user."
                    TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
            END-IF.
@@ -478,7 +623,7 @@
            PERFORM WRITE-OUTPUT.
 
        CREATE-ACCOUNT.
-           IF ACCOUNT-COUNT >= 5
+           IF ACCOUNT-COUNT >= 10
                MOVE SPACES TO OUTPUT-MESSAGE
                STRING
                    "All permitted accounts have been created, "
