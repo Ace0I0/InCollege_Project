@@ -68,20 +68,26 @@ when Logout is selected.
 | Menu | Choices |
 | --- | --- |
 | Welcome | `1` Log In; `2` Create New Account |
-| After login | `1` Search for a job; `2` Find someone you know; `3` Learn a new skill; profile options below; `6` Logout |
+| After login | `1` Search for a job; `2` Find someone you know; `3` Learn a new skill; profile options below |
 | No saved profile | `4` Create My Profile |
 | Saved profile | `4` View My Profile; `5` Edit My Profile |
-| After creating, viewing, or editing | `2` Return to the main menu |
+| Connections | `6` View Connection Requests; `7` View My Network |
+| Logout | `8` Logout |
+| After creating, viewing, editing, or viewing the network | `2` Return to the main menu |
 | Skills | `1` Python Programming; `2` Resume Writing; `3` Interview Preparation; `4` Public Speaking; `5` Time Management; `6` Go Back |
 
 An empty, missing, or whitespace-only profile file shows Create. A file
 containing nonblank data shows View and Edit. This checks for content,
-not whether every saved field is valid. Logout is always option `6` and
-ends the program.
+not whether every saved field is valid. Logout is option `8` and ends the
+program.
+
+View My Network lists accepted connections by full name, university, and
+major. Pending and rejected requests are omitted. If there are none, it
+prints `You have no connections yet.` Then enter `2` to return.
 
 ### Accounts
 
-Registration accepts up to five accounts. Passwords must be 8–12 characters
+Registration accepts up to ten accounts. Passwords must be 8–12 characters
 and include an uppercase letter, a digit, and a special character.
 Duplicate usernames and invalid passwords prompt for another answer.
 
@@ -95,7 +101,7 @@ Student123!
 1
 NewStudent
 Student123!
-6
+8
 ```
 
 Use a username that is not already in `accounts.dat`. On subsequent runs,

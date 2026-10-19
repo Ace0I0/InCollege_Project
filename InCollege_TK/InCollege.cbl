@@ -109,6 +109,8 @@
        01  WS-PENDING-INDEX    OCCURS 20 TIMES PIC 9(4).
        01  WS-PENDING-CHOICE   PIC 9(2).
        01  WS-PENDING-ACTION   PIC X(1).
+       01  WS-NETWORK-COUNT        PIC 99 VALUE 0.
+       01  WS-PEER-USERNAME        PIC X(20).
        01  CHAR-IDX                 PIC 9(3).
        01  PASS-LEN                 PIC 9(3).
        01  HAS-UPPER                PIC 9.
@@ -612,6 +614,8 @@
                PERFORM WRITE-OUTPUT
            END-IF.
 
+           COPY "ViewNetwork.cpy".
+
        SHOW-WELCOME-MENU.
            MOVE "Welcome to InCollege!" TO OUTPUT-MESSAGE
            PERFORM WRITE-OUTPUT
@@ -883,7 +887,9 @@
                PERFORM WRITE-OUTPUT
                MOVE "6. View Connection Requests" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
-               MOVE "7. Logout" TO OUTPUT-MESSAGE
+               MOVE "7. View My Network" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "8. Logout" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
@@ -918,6 +924,8 @@
                        WHEN "6"
                            PERFORM PENDING-REQUESTS
                        WHEN "7"
+                           PERFORM VIEW-NETWORK
+                       WHEN "8"
                            MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."

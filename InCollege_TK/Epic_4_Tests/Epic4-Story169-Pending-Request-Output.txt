@@ -15,7 +15,8 @@ Welcome, ProfileTest1!
 4. View My Profile
 5. Edit My Profile
 6. View Connection Requests
-7. Logout
+7. View My Network
+8. Logout
 Enter your choice:
 2
 Enter the first name to search for:
@@ -74,7 +75,8 @@ Enter your choice:
 4. View My Profile
 5. Edit My Profile
 6. View Connection Requests
-7. Logout
+7. View My Network
+8. Logout
 Enter your choice:
 7
 --- END_OF_PROGRAM_EXECUTION ---

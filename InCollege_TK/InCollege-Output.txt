@@ -2,14 +2,36 @@ Welcome to InCollege!
 Log In
 Create New Account
 Enter your choice:
-2
+1
 Please enter your username:
-ProfileTest6
+MichaelCarter
 Please enter your password:
-Profile123!
-Account created successfully.
-Welcome to InCollege!
-Log In
-Create New Account
+Mike123!
+You have successfully logged in.
+Welcome, MichaelCarter!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
 Enter your choice:
+7
+--- Your Network ---
+Connected with: John Doe (University: University of South Florida, Major: Computer Science)
+--------------------
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+8
 --- END_OF_PROGRAM_EXECUTION ---
