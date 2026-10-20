@@ -1,0 +1,69 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+MichaelCarter
+Please enter your password:
+Mike123!
+You have successfully logged in.
+Welcome, MichaelCarter!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+2
+Enter the first name to search for:
+David
+Enter the last name to search for:
+Miller
+--- Found User Profile ---
+==== Profile for David Miller
+Username: DavidMiller
+Name: David Miller
+
+University: University of Florida
+Major: Data Science
+Graduation Year: 2029
+
+About Me: Interested in data analysis and machine learning.
+
+Experience:
+01. Title: Data Analyst Intern
+Company: Data Solutions
+Dates: Summer 2026
+Description: Created reports and analyzed project data.
+
+Education:
+01. Degree: Bachelor of Science
+   University: University of Florida
+   Years Attended: 2025-2029
+
+---
+
+1. Send a connection request
+2. Do not send a request
+Enter your choice:
+1
+This user has already rejected your connection request.
+1. Search again
+2. Return to main menu
+Enter your choice:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+8
+--- END_OF_PROGRAM_EXECUTION ---

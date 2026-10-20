@@ -1,0 +1,51 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+DavidMiller
+Please enter your password:
+David123!
+You have successfully logged in.
+Welcome, DavidMiller!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+6
+Pending Connection Requests:
+01. Request from: MichaelCarter
+Enter the number of a request to respond to (0 to cancel):
+1
+Enter A to Accept or R to Reject:
+R
+Connection request from MichaelCarter has been declined.
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+6
+Pending Connection Requests:
+No pending requests found.
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+8
+--- END_OF_PROGRAM_EXECUTION ---
