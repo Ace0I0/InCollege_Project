@@ -1,0 +1,37 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+ElyssaWaite
+Please enter your password:
+Get!good546
+You have successfully logged in.
+Welcome, ElyssaWaite!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+7
+--- Your Network ---
+Connected with: David Miller (University: University of Florida, Major: Data Science)
+--------------------
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+8
+--- END_OF_PROGRAM_EXECUTION ---

@@ -1,0 +1,35 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+ProfileTest2
+Please enter your password:
+Profile123!
+You have successfully logged in.
+Welcome, ProfileTest2!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+7
+--- Your Network ---
+You have no connections yet.
+--------------------
+Press 2 to return to the main menu:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. Create My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+8
+--- END_OF_PROGRAM_EXECUTION ---
