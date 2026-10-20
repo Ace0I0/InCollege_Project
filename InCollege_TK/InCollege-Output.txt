@@ -4,11 +4,79 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-MichaelCarter
+SarahJohnson
 Please enter your password:
-Mike123!
+Sarah123!
 You have successfully logged in.
-Welcome, MichaelCarter!
+Welcome, SarahJohnson!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+2
+Enter the first name to search for:
+Elyssa
+Enter the last name to search for:
+Waite
+--- Found User Profile ---
+==== Profile for Elyssa Waite
+Username: ElyssaWaite
+Name: Elyssa Waite
+
+University: Hillsborough Community College
+Major: Computer Science
+Graduation Year: 2026
+
+About Me: I am currently attending the University of South Florida. I enjoy reading, drawing, and seeing live music in my free time.
+
+Experience:
+01. Title: Registered Behavior Technician
+Company: Brightside ABA
+Dates: August 2024 - Present
+Description: Implemented behavior plans with supervision.
+
+Education:
+01. Degree: Associate in Arts
+   University: Hillsborough Community College
+   Years Attended: 2021 - 2023
+
+02. Degree: Bachelors of Computer Science
+   University: University of South Florida
+   Years Attended: 2023 - 2027
+
+---
+
+1. Send a connection request
+2. Do not send a request
+Enter your choice:
+1
+Connection request sent.
+1. Search again
+2. Return to main menu
+Enter your choice:
+2
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+6
+Pending Connection Requests:
+01. Request from: MichaelCarter
+Enter the number of a request to respond to (0 to cancel):
+1
+Enter A to Accept or R to Reject:
+A
+You are now connected with MichaelCarter.
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
@@ -20,7 +88,7 @@ Welcome, MichaelCarter!
 Enter your choice:
 7
 --- Your Network ---
-Connected with: John Doe (University: University of South Florida, Major: Computer Science)
+Connected with: Michael Carter (University: Florida State University, Major: Information Technology)
 --------------------
 Press 2 to return to the main menu:
 2
