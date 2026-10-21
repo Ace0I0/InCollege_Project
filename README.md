@@ -1,9 +1,6 @@
 # InCollege
 
-InCollege is a COBOL application for registering accounts and creating,
-viewing, and editing personal profiles. All answers come from an input
-file. The program displays its prompts and results in the terminal and
-writes the same output to a file, as required by Epic 2.
+InCollege is a COBOL console application that supports account registration, profiles, user search, connection requests, connection management, and viewing an established network. All user input is read from `InCollege-Input.txt`, and the same program output shown in the terminal is written to `InCollege-Output.txt`.
 
 Developed by:
 
@@ -26,28 +23,18 @@ The application files are in `InCollege_TK/`.
 | `accounts.dat` | Saved usernames and passwords. |
 | `Profiles/<username>.dat` | Profile information belonging to that username. |
 
-Job search, finding people, and the five skill options currently display
-under-construction messages. Account and profile features are implemented.
 
 ## Setup and Run
 
 The supplied VS Code Dev Container installs GnuCOBOL and build tools.
-To use it, install Git, VS Code, Docker Desktop, and the VS Code
-Dev Containers extension. Start Docker Desktop, then clone the project:
+
+From the `InCollege_TK` directory, compile and run with:
 
 ```bash
-git clone https://github.com/Ace0I0/InCollege_Project
-cd InCollege_Project/InCollege_TK
-```
-
-Open `InCollege_TK` in VS Code and select **Dev Containers: Reopen in
-Container** from the Command Palette. Once setup finishes, use the
-container terminal to compile and run:
-
-```bash
-cobc -x -o InCollege InCollege.cbl
+cobc -x -o InCollege InCollege.cob
 ./InCollege
 ```
+
 
 If GnuCOBOL and build tools are already installed, the same commands work
 from the `InCollege_TK` directory without the container. Run from that
@@ -59,157 +46,45 @@ recompile the source.
 
 ## Input and Menus
 
-Edit `InCollege-Input.txt` before running. Enter one response on each line;
-do not add comments or menu labels. Leave an actual empty line when skipping
-an optional text field. If validation rejects an answer, the next line must
-contain the replacement answer. The program ends at the end of input or
-when Logout is selected.
+Edit `InCollege-Input.txt` before running the program. Enter one response per line in the order requested by the menus and prompts. Do not include comments or menu labels.
 
-| Menu | Choices |
-| --- | --- |
-| Welcome | `1` Log In; `2` Create New Account |
-| After login | `1` Search for a job; `2` Find someone you know; `3` Learn a new skill; profile options below |
-| No saved profile | `4` Create My Profile |
-| Saved profile | `4` View My Profile; `5` Edit My Profile |
-| Connections | `6` View Connection Requests; `7` View My Network |
-| Logout | `8` Logout |
-| After creating, viewing, editing, or viewing the network | `2` Return to the main menu |
-| Skills | `1` Python Programming; `2` Resume Writing; `3` Interview Preparation; `4` Public Speaking; `5` Time Management; `6` Go Back |
+For Epic 5, input can include choices to:
 
-An empty, missing, or whitespace-only profile file shows Create. A file
-containing nonblank data shows View and Edit. This checks for content,
-not whether every saved field is valid. Logout is option `8` and ends the
-program.
+- View pending connection requests.
+- Accept or reject individual requests.
+- View the user's established network.
 
-View My Network lists accepted connections by full name, university, and
-major. Pending and rejected requests are omitted. If there are none, it
-prints `You have no connections yet.` Then enter `2` to return.
+Accepted and rejected requests are removed from the pending list. Accepted users appear in the network view, while rejected users do not.
 
-### Accounts
+## Connection Management
 
-Registration accepts up to ten accounts. Passwords must be 8–12 characters
-and include an uppercase letter, a digit, and a special character.
-Duplicate usernames and invalid passwords prompt for another answer.
+After logging in, the main menu includes:
 
-Registration returns to the welcome menu; a separate login is required.
-For example, to register a new username, log in, and log out:
+- `6` View Connection Requests
+- `7` View My Network
+- `8` Logout
+
+When viewing pending requests, the user can accept or reject each request. Accepted connections are stored persistently and are shown when either connected user selects **View My Network**.
+
+The network display includes the connected user's name, university, and major. If no established connections exist, the program displays a message indicating that the user has no connections yet.
+
+## Output
+
+All normal program output is displayed in the terminal and written to:
 
 ```text
-2
-NewStudent
-Student123!
-1
-NewStudent
-Student123!
-8
+InCollege-Output.txt
 ```
 
-Use a username that is not already in `accounts.dat`. On subsequent runs,
-remove the three registration lines and start with login. Failed login
-prompts for both username and password again.
+The file is overwritten on each run.
 
-Registration currently creates an empty profile file using the username.
-If you manually remove an account and register the same username again,
-its existing profile file is cleared. For fresh registration tests, use a
-separate test directory containing the executable and input file, rather
-than removing saved accounts from your working directory.
-
-## Create and Edit a Profile
-
-Create and Edit use the same prompts and validation. Supply answers in this
-order:
-
-| Field | Input rules |
-| --- | --- |
-| First name | Required; up to 50 characters. |
-| Last name | Required; up to 50 characters. |
-| University/college | Required; up to 100 characters. |
-| Major | Required; up to 100 characters. |
-| Graduation year | Required; exactly four digits, from **2026 through 2033**. |
-| About Me | Optional; up to 200 characters. Use an empty line to skip. |
-| Experience | Optional; up to three entries using `ADD` or `DONE`. |
-| Education | Optional; up to three entries using `ADD` or `DONE`. |
-
-For each experience entry, enter `ADD`, followed by:
-
-1. Title.
-2. Company/organization.
-3. Dates, such as `Summer 2027`.
-4. Description, up to 100 characters, or an empty line to skip.
-
-For each education entry, enter `ADD`, followed by:
-
-1. Degree.
-2. University/college.
-3. Years attended, such as `2026-2030`.
-
-The title, company, dates, degree, university, and years are required when
-adding an entry. Each accepts up to 250 characters; keep input within that
-size. Dates and years attended are text fields.
-
-Enter `DONE` to finish a section or skip it entirely. After the third entry,
-the program automatically advances; do not add another `DONE` for that
-section. Invalid `ADD`/`DONE` answers are prompted again.
-
-Once capture finishes, the program saves the profile and prompts for `2`
-to return to the main menu. Editing replaces the entire profile: re-enter
-values you want to keep. Blank optional text and omitted entries clear the
-previous values. If input ends during capture, the program does not save
-the incomplete profile.
-
-## View and Save Profiles
-
-View My Profile loads the user's saved file and displays username, full
-name, university, major, graduation year, About Me, and all saved experience
-and education entries. It uses the `My Profile` heading, field labels,
-numbered entries, and a return-to-menu prompt. Editing is selected from the
-main menu, not from the viewer.
-
-Profile files store one field per line in this order:
-
-1. About Me, first name, last name, university, major, graduation year.
-2. Experience count, followed by three slots containing title, company,
-   dates, and description each.
-3. Education count, followed by three slots containing degree, university,
-   and years attended each.
-
-Each saved profile has 29 lines, including blank lines for unused fields
-and slots. Keep those blank lines because loading uses this order. The
-viewer adds labels and formatting; the saved file contains the values.
-Profiles remain available after restarting the application.
-
-## Included Input Example
-
-The current [InCollege-Input.txt](InCollege_TK/InCollege-Input.txt) is a
-typical Week 2 run:
-
-1. Create a new account `ElyssaWaite` with password `Get!good546`.
-2. Log in with that account.
-3. Create a profile (name, university, major, graduation year 2026,
-   About Me, one experience entry, three education entries). After the
-   third education entry the program saves without another `DONE`.
-4. Return to the main menu with `2`, then choose `5` to edit the profile.
-5. Replace the profile with Sam Updated, New University, Chemistry, 2031,
-   new About Me, one experience entry, and one education entry.
-6. Return with `2`, view the updated profile with `4`, return with `2`,
-   and log out with `6`.
-
-View should show the edited values (Sam Updated), not the original Elyssa
-create data. Because this script registers `ElyssaWaite`, start from a
-folder with no existing `accounts.dat` entry for that username:
-
-```bash
-rm -f accounts.dat Profiles/ElyssaWaite.dat
-cobc -x -o InCollege InCollege.cbl
-./InCollege
-```
 
 ## Test Files
 
-Individual Epic 2 cases live next to the program as
-`Epic2-Story*-Test-Input*.txt` and `Epic2-Story*-Test-Output*.txt`.
-Packaged copies for submission are `Epic2-Storyx-Test-Input.zip` and
-`Epic2-Storyx-Test-Output.zip` in `InCollege_TK/`.
+Test cases for each Epic can be found in separate folders - `Epic_x_Tests`
+
+For Epic 5, the tests cover accepting and rejecting requests, pending-request updates, persistent connections, network display, and related edge cases.
+
 
 ## Requirements and Verification
 
