@@ -31,6 +31,11 @@
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS CONNECTION-FILE-STATUS.
 
+           SELECT OPTIONAL JOB-FILE
+               ASSIGN TO "jobs.dat"
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS JOB-FILE-STATUS.
+
        DATA DIVISION.
        FILE SECTION.
 
@@ -54,14 +59,41 @@
            05  CONN-RECIPIENT       PIC X(20).
            05  CONN-STATUS          PIC X.
 
+       FD  JOB-FILE.
+       01  JOB-RECORD.
+           05  JOB-ID               PIC 9(6).
+           05  JOB-POSTER           PIC X(20).
+           05  JOB-TITLE            PIC X(100).
+           05  JOB-DESCRIPTION      PIC X(200).
+           05  JOB-EMPLOYER         PIC X(100).
+           05  JOB-LOCATION         PIC X(100).
+           05  JOB-SALARY           PIC X(50).
+
        WORKING-STORAGE SECTION.
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
        01  ACCOUNT-FILE-STATUS      PIC XX.
        01  PROFILE-FILE-STATUS      PIC XX.
+
        01  CONNECTION-FILE-STATUS   PIC XX.
+       01  JOB-FILE-STATUS          PIC XX.
        01  WS-PROFILE-FILENAME      PIC X(128).
+
+       01  WS-LAST-JOB-ID           PIC 9(6) VALUE ZERO.
+       01  WS-JOB-EOF               PIC X.
+       01  WS-JOB-IO-OK             PIC X.
+       01  WS-JOB-VALID             PIC X.
+       01  WS-JOB-PROMPT            PIC X(80).
+       01  WS-JOB-LIMIT             PIC 9(3).
+       01  WS-JOB-INPUT             PIC X(250).
+
+       01  WS-JOB-DATA.
+           05  WS-JOB-TITLE         PIC X(100).
+           05  WS-JOB-DESCRIPTION   PIC X(200).
+           05  WS-JOB-EMPLOYER      PIC X(100).
+           05  WS-JOB-LOCATION      PIC X(100).
+           05  WS-JOB-SALARY        PIC X(50).
 
        01  PROGRAM-DONE             PIC X VALUE "N".
        01  LOGIN-OK                 PIC X VALUE "N".
@@ -901,6 +933,7 @@
                        TO MENU-CHOICE
                    EVALUATE MENU-CHOICE
                        WHEN "1"
+      *Use PERFORM POST-NEW-JOB to post new job
                            MOVE SPACES TO OUTPUT-MESSAGE
                            STRING
                                "Job search/internship is "
@@ -1921,3 +1954,5 @@
            IF MENU-CHOICE = "6"
                MOVE SPACES TO MENU-CHOICE
            END-IF.
+
+           COPY "Jobs.cpy".
