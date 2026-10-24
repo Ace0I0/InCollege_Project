@@ -95,6 +95,19 @@
            05  WS-JOB-LOCATION      PIC X(100).
            05  WS-JOB-SALARY        PIC X(50).
 
+
+       01  WS-LOOKUP-JOB-ID         PIC 9(6) VALUE ZERO.
+       01  WS-JOB-FOUND            PIC X VALUE "N".
+       01  WS-JOB-READ-OK          PIC X VALUE "Y".
+       01  WS-RETRIEVED-JOB.
+           05  WS-RETRIEVED-ID      PIC 9(6).
+           05  WS-RETRIEVED-POSTER  PIC X(20).
+           05  WS-RETRIEVED-TITLE   PIC X(100).
+           05  WS-RETRIEVED-DESC    PIC X(200).
+           05  WS-RETRIEVED-EMPLOYER PIC X(100).
+           05  WS-RETRIEVED-LOCATION PIC X(100).
+           05  WS-RETRIEVED-SALARY  PIC X(50).
+
        01  PROGRAM-DONE             PIC X VALUE "N".
        01  LOGIN-OK                 PIC X VALUE "N".
        01  CREATE-OK                PIC X VALUE "N".
