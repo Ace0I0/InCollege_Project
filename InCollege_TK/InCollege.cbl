@@ -31,6 +31,16 @@
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS CONNECTION-FILE-STATUS.
 
+           SELECT OPTIONAL JOB-FILE
+               ASSIGN TO "jobs.dat"
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS JOB-FILE-STATUS.
+
+           SELECT OPTIONAL SAVED-JOB-FILE
+               ASSIGN TO DYNAMIC WS-SAVED-JOB-FILENAME
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS SAVED-JOB-FILE-STATUS.
+
        DATA DIVISION.
        FILE SECTION.
 
@@ -54,14 +64,76 @@
            05  CONN-RECIPIENT       PIC X(20).
            05  CONN-STATUS          PIC X.
 
+       FD  JOB-FILE.
+       01  JOB-RECORD.
+           05  JOB-ID               PIC 9(6).
+           05  JOB-POSTER           PIC X(20).
+           05  JOB-TITLE            PIC X(100).
+           05  JOB-DESCRIPTION      PIC X(200).
+           05  JOB-EMPLOYER         PIC X(100).
+           05  JOB-LOCATION         PIC X(100).
+           05  JOB-SALARY           PIC X(50).
+
+       FD  SAVED-JOB-FILE.
+       01  SAVED-JOB-RECORD.
+           05  SAVED-JOB-USER       PIC X(20).
+           05  SAVED-JOB-ID         PIC 9(6).
+
        WORKING-STORAGE SECTION.
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
        01  ACCOUNT-FILE-STATUS      PIC XX.
        01  PROFILE-FILE-STATUS      PIC XX.
+
        01  CONNECTION-FILE-STATUS   PIC XX.
+       01  JOB-FILE-STATUS          PIC XX.
+       01  SAVED-JOB-FILE-STATUS    PIC XX.
        01  WS-PROFILE-FILENAME      PIC X(128).
+       01  WS-SAVED-JOB-FILENAME    PIC X(128).
+
+       01  WS-LAST-JOB-ID           PIC 9(6) VALUE ZERO.
+       01  WS-JOB-EOF               PIC X.
+       01  WS-JOB-IO-OK             PIC X.
+       01  WS-JOB-VALID             PIC X.
+       01  WS-JOB-PROMPT            PIC X(80).
+       01  WS-JOB-LIMIT             PIC 9(3).
+       01  WS-JOB-INPUT             PIC X(250).
+       01  WS-JOB-MENU-CHOICE       PIC X(20).
+
+       01  WS-JOB-DATA.
+           05  WS-JOB-TITLE         PIC X(100).
+           05  WS-JOB-DESCRIPTION   PIC X(200).
+           05  WS-JOB-EMPLOYER      PIC X(100).
+           05  WS-JOB-LOCATION      PIC X(100).
+           05  WS-JOB-SALARY        PIC X(50).
+
+
+       01  WS-LOOKUP-JOB-ID         PIC 9(6) VALUE ZERO.
+       01  WS-JOB-FOUND            PIC X VALUE "N".
+       01  WS-JOB-READ-OK          PIC X VALUE "Y".
+       01  WS-RETRIEVED-JOB.
+           05  WS-RETRIEVED-ID      PIC 9(6).
+           05  WS-RETRIEVED-POSTER  PIC X(20).
+           05  WS-RETRIEVED-TITLE   PIC X(100).
+           05  WS-RETRIEVED-DESC    PIC X(200).
+           05  WS-RETRIEVED-EMPLOYER PIC X(100).
+           05  WS-RETRIEVED-LOCATION PIC X(100).
+           05  WS-RETRIEVED-SALARY  PIC X(50).
+
+      * SCRUM-228/229/230/231 - Saved jobs per user, persisted on disk
+       01  WS-JOB-ID-OK             PIC X VALUE "N".
+       01  WS-SAVED-FOUND           PIC X VALUE "N".
+       01  WS-SAVED-HIT             PIC 99 VALUE 0.
+       01  WS-SAVED-IDX             PIC 99.
+       01  WS-SAVED-SHIFT           PIC 99.
+       01  WS-SAVED-LIST-COUNT      PIC 99 VALUE 0.
+       01  WS-UNSAVE-CHOICE         PIC X(20).
+       01  SAVED-JOB-COUNT          PIC 99 VALUE 0.
+       01  SAVED-JOB-TABLE.
+           05  SAVED-JOB-ENTRY OCCURS 50 TIMES.
+               10  T-SAVED-USER     PIC X(20).
+               10  T-SAVED-JOB-ID   PIC 9(6).
 
        01  PROGRAM-DONE             PIC X VALUE "N".
        01  LOGIN-OK                 PIC X VALUE "N".
@@ -212,6 +284,7 @@
            PERFORM WRITE-OUTPUT
            PERFORM SAVE-ACCOUNTS
            PERFORM SAVE-CONNECTIONS
+           PERFORM SAVE-SAVED-JOBS
            PERFORM CLOSE-INPUT-FILE
            PERFORM CLOSE-OUTPUT-FILE
            STOP RUN.
@@ -840,6 +913,7 @@
                            END-STRING
                            PERFORM WRITE-OUTPUT
 
+                           PERFORM LOAD-SAVED-JOBS
                            PERFORM LOGGED-IN-MENU
                        ELSE
                            MOVE SPACES TO OUTPUT-MESSAGE
@@ -901,13 +975,7 @@
                        TO MENU-CHOICE
                    EVALUATE MENU-CHOICE
                        WHEN "1"
-                           MOVE SPACES TO OUTPUT-MESSAGE
-                           STRING
-                               "Job search/internship is "
-                               "under construction."
-                               DELIMITED BY SIZE
-                               INTO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM JOB-SEARCH-MENU
                        WHEN "2"
                            PERFORM FIND-SOMEONE
                        WHEN "3"
@@ -926,6 +994,7 @@
                        WHEN "7"
                            PERFORM VIEW-NETWORK
                        WHEN "8"
+                           PERFORM SAVE-SAVED-JOBS
                            MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
@@ -1921,3 +1990,7 @@
            IF MENU-CHOICE = "6"
                MOVE SPACES TO MENU-CHOICE
            END-IF.
+
+           COPY "Jobs.cpy".
+           COPY "BrowseJobs.cpy".
+           COPY "SavedJobs.cpy".
