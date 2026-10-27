@@ -87,6 +87,7 @@
        01  WS-JOB-PROMPT            PIC X(80).
        01  WS-JOB-LIMIT             PIC 9(3).
        01  WS-JOB-INPUT             PIC X(250).
+       01  WS-JOB-MENU-CHOICE       PIC X(20).
 
        01  WS-JOB-DATA.
            05  WS-JOB-TITLE         PIC X(100).
@@ -946,14 +947,7 @@
                        TO MENU-CHOICE
                    EVALUATE MENU-CHOICE
                        WHEN "1"
-      *Use PERFORM POST-NEW-JOB to post new job
-                           MOVE SPACES TO OUTPUT-MESSAGE
-                           STRING
-                               "Job search/internship is "
-                               "under construction."
-                               DELIMITED BY SIZE
-                               INTO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM JOB-SEARCH-MENU
                        WHEN "2"
                            PERFORM FIND-SOMEONE
                        WHEN "3"
@@ -1969,3 +1963,4 @@
            END-IF.
 
            COPY "Jobs.cpy".
+           COPY "BrowseJobs.cpy".
