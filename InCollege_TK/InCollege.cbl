@@ -36,6 +36,11 @@
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS JOB-FILE-STATUS.
 
+           SELECT OPTIONAL SAVED-JOB-FILE
+               ASSIGN TO "saved_jobs.dat"
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS SAVED-JOB-FILE-STATUS.
+
        DATA DIVISION.
        FILE SECTION.
 
@@ -69,6 +74,11 @@
            05  JOB-LOCATION         PIC X(100).
            05  JOB-SALARY           PIC X(50).
 
+       FD  SAVED-JOB-FILE.
+       01  SAVED-JOB-RECORD.
+           05  SAVED-JOB-USER       PIC X(20).
+           05  SAVED-JOB-ID         PIC 9(6).
+
        WORKING-STORAGE SECTION.
 
        01  INPUT-FILE-STATUS        PIC XX.
@@ -78,6 +88,7 @@
 
        01  CONNECTION-FILE-STATUS   PIC XX.
        01  JOB-FILE-STATUS          PIC XX.
+       01  SAVED-JOB-FILE-STATUS    PIC XX.
        01  WS-PROFILE-FILENAME      PIC X(128).
 
        01  WS-LAST-JOB-ID           PIC 9(6) VALUE ZERO.
@@ -108,6 +119,20 @@
            05  WS-RETRIEVED-EMPLOYER PIC X(100).
            05  WS-RETRIEVED-LOCATION PIC X(100).
            05  WS-RETRIEVED-SALARY  PIC X(50).
+
+      * SCRUM-228/229/230 - Saved jobs per user
+       01  WS-JOB-ID-OK             PIC X VALUE "N".
+       01  WS-SAVED-FOUND           PIC X VALUE "N".
+       01  WS-SAVED-HIT             PIC 99 VALUE 0.
+       01  WS-SAVED-IDX             PIC 99.
+       01  WS-SAVED-SHIFT           PIC 99.
+       01  WS-SAVED-LIST-COUNT      PIC 99 VALUE 0.
+       01  WS-UNSAVE-CHOICE         PIC X(20).
+       01  SAVED-JOB-COUNT          PIC 99 VALUE 0.
+       01  SAVED-JOB-TABLE.
+           05  SAVED-JOB-ENTRY OCCURS 50 TIMES.
+               10  T-SAVED-USER     PIC X(20).
+               10  T-SAVED-JOB-ID   PIC 9(6).
 
        01  PROGRAM-DONE             PIC X VALUE "N".
        01  LOGIN-OK                 PIC X VALUE "N".
@@ -232,6 +257,7 @@
            PERFORM OPEN-OUTPUT-FILE
            PERFORM LOAD-ACCOUNTS
            PERFORM LOAD-CONNECTIONS
+           PERFORM LOAD-SAVED-JOBS
 
            PERFORM UNTIL PROGRAM-DONE = "Y"
                PERFORM SHOW-WELCOME-MENU
@@ -258,6 +284,7 @@
            PERFORM WRITE-OUTPUT
            PERFORM SAVE-ACCOUNTS
            PERFORM SAVE-CONNECTIONS
+           PERFORM SAVE-SAVED-JOBS
            PERFORM CLOSE-INPUT-FILE
            PERFORM CLOSE-OUTPUT-FILE
            STOP RUN.
@@ -1964,3 +1991,4 @@
 
            COPY "Jobs.cpy".
            COPY "BrowseJobs.cpy".
+           COPY "SavedJobs.cpy".
