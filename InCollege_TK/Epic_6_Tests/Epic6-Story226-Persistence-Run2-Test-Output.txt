@@ -1,0 +1,22 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+SarahJohnson
+Please enter your password:
+Sarah123!
+You have successfully logged in.
+Welcome, SarahJohnson!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+Enter your choice:
+8
+--- END_OF_PROGRAM_EXECUTION ---

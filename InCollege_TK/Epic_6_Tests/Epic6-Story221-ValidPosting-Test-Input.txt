@@ -1,0 +1,12 @@
+1
+SarahJohnson
+Sarah123!
+1
+1
+Output Check Analyst
+Confirm prompts and the success message.
+Output Labs
+Miami
+$18/hour
+3
+8
