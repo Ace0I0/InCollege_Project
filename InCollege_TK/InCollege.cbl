@@ -37,7 +37,7 @@
                FILE STATUS IS JOB-FILE-STATUS.
 
            SELECT OPTIONAL SAVED-JOB-FILE
-               ASSIGN TO "saved_jobs.dat"
+               ASSIGN TO DYNAMIC WS-SAVED-JOB-FILENAME
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS SAVED-JOB-FILE-STATUS.
 
@@ -90,6 +90,7 @@
        01  JOB-FILE-STATUS          PIC XX.
        01  SAVED-JOB-FILE-STATUS    PIC XX.
        01  WS-PROFILE-FILENAME      PIC X(128).
+       01  WS-SAVED-JOB-FILENAME    PIC X(128).
 
        01  WS-LAST-JOB-ID           PIC 9(6) VALUE ZERO.
        01  WS-JOB-EOF               PIC X.
@@ -120,7 +121,7 @@
            05  WS-RETRIEVED-LOCATION PIC X(100).
            05  WS-RETRIEVED-SALARY  PIC X(50).
 
-      * SCRUM-228/229/230 - Saved jobs per user
+      * SCRUM-228/229/230/231 - Saved jobs per user, persisted on disk
        01  WS-JOB-ID-OK             PIC X VALUE "N".
        01  WS-SAVED-FOUND           PIC X VALUE "N".
        01  WS-SAVED-HIT             PIC 99 VALUE 0.
@@ -257,7 +258,6 @@
            PERFORM OPEN-OUTPUT-FILE
            PERFORM LOAD-ACCOUNTS
            PERFORM LOAD-CONNECTIONS
-           PERFORM LOAD-SAVED-JOBS
 
            PERFORM UNTIL PROGRAM-DONE = "Y"
                PERFORM SHOW-WELCOME-MENU
@@ -913,6 +913,7 @@
                            END-STRING
                            PERFORM WRITE-OUTPUT
 
+                           PERFORM LOAD-SAVED-JOBS
                            PERFORM LOGGED-IN-MENU
                        ELSE
                            MOVE SPACES TO OUTPUT-MESSAGE
@@ -993,6 +994,7 @@
                        WHEN "7"
                            PERFORM VIEW-NETWORK
                        WHEN "8"
+                           PERFORM SAVE-SAVED-JOBS
                            MOVE "Y" TO PROGRAM-DONE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."

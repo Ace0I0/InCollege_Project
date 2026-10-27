@@ -1,7 +1,20 @@
       * SAVEDJOBS_SRC - Save, view, and remove saved jobs
       * (SCRUM-228, SCRUM-229, SCRUM-230).
+      * SCRUM-231 - One SavedJobs/<username>.dat file per student so
+      * the list survives logout, restart, and the next login.
+       SET-SAVED-JOB-FILENAME.
+           MOVE SPACES TO WS-SAVED-JOB-FILENAME
+           STRING "SavedJobs/" DELIMITED BY SIZE
+               FUNCTION TRIM(WS-USERNAME TRAILING) DELIMITED BY SIZE
+               ".dat" DELIMITED BY SIZE
+               INTO WS-SAVED-JOB-FILENAME.
+
        LOAD-SAVED-JOBS.
            MOVE 0 TO SAVED-JOB-COUNT
+           IF FUNCTION TRIM(WS-USERNAME TRAILING) = SPACES
+               EXIT PARAGRAPH
+           END-IF
+           PERFORM SET-SAVED-JOB-FILENAME
            OPEN INPUT SAVED-JOB-FILE
            IF SAVED-JOB-FILE-STATUS = "00"
                OR SAVED-JOB-FILE-STATUS = "05"
@@ -12,6 +25,10 @@
                        NOT AT END
                            IF SAVED-JOB-COUNT < 50
                                IF SAVED-JOB-ID IS NUMERIC
+                                   AND FUNCTION TRIM(
+                                       SAVED-JOB-USER TRAILING) =
+                                       FUNCTION TRIM(
+                                           WS-USERNAME TRAILING)
                                    ADD 1 TO SAVED-JOB-COUNT
                                    MOVE SAVED-JOB-USER
                                        TO T-SAVED-USER(SAVED-JOB-COUNT)
@@ -26,16 +43,32 @@
            END-IF.
 
        SAVE-SAVED-JOBS.
+           IF FUNCTION TRIM(WS-USERNAME TRAILING) = SPACES
+               EXIT PARAGRAPH
+           END-IF
+           CALL "CBL_CREATE_DIR" USING Z"SavedJobs"
+               RETURNING OMITTED
+           PERFORM SET-SAVED-JOB-FILENAME
            OPEN OUTPUT SAVED-JOB-FILE
            IF SAVED-JOB-FILE-STATUS = "00"
+               OR SAVED-JOB-FILE-STATUS = "05"
                PERFORM VARYING WS-SAVED-IDX FROM 1 BY 1
                    UNTIL WS-SAVED-IDX > SAVED-JOB-COUNT
-                   MOVE T-SAVED-USER(WS-SAVED-IDX) TO SAVED-JOB-USER
-                   MOVE T-SAVED-JOB-ID(WS-SAVED-IDX) TO SAVED-JOB-ID
-                   WRITE SAVED-JOB-RECORD
+                   IF FUNCTION TRIM(T-SAVED-USER(WS-SAVED-IDX)
+                           TRAILING) =
+                      FUNCTION TRIM(WS-USERNAME TRAILING)
+                       MOVE T-SAVED-USER(WS-SAVED-IDX)
+                           TO SAVED-JOB-USER
+                       MOVE T-SAVED-JOB-ID(WS-SAVED-IDX)
+                           TO SAVED-JOB-ID
+                       WRITE SAVED-JOB-RECORD
+                   END-IF
                END-PERFORM
-           END-IF
-           CLOSE SAVED-JOB-FILE.
+               CLOSE SAVED-JOB-FILE
+           ELSE
+               MOVE "Unable to save job list." TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+           END-IF.
 
        PARSE-JOB-ID-INPUT.
            MOVE "N" TO WS-JOB-ID-OK
