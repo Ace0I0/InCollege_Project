@@ -19,7 +19,7 @@
                IF PROGRAM-DONE = "Y"
                    CONTINUE
                ELSE
-                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                   MOVE FUNCTION TRIM(INPUT-LINE)
                        TO WS-JOB-MENU-CHOICE
                    EVALUATE WS-JOB-MENU-CHOICE
                        WHEN "1"
@@ -35,10 +35,16 @@
                        WHEN "3"
                            CONTINUE
                        WHEN OTHER
-                           MOVE "Invalid choice, please try again."
-                               TO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM HANDLE-INVALID-JOB-MENU
                    END-EVALUATE
                END-IF
            END-PERFORM
+           MOVE SPACES TO WS-JOB-MENU-CHOICE.
+
+      * SCRUM-212 - Invalid Job Search/Internship menu selections
+      * stay on this submenu until the user enters 1, 2, or 3.
+       HANDLE-INVALID-JOB-MENU.
+           MOVE "Invalid choice, please try again."
+               TO OUTPUT-MESSAGE
+           PERFORM WRITE-OUTPUT
            MOVE SPACES TO WS-JOB-MENU-CHOICE.
