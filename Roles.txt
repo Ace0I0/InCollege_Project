@@ -1,10 +1,11 @@
 CEN4020 - Team Kansas
-Epic #5:  Accepting/Rejecting Connections & Network Display
+Epic #6: Job/Internship Postings - Basic Functionality
 
-Week 5 Roles
+Week 6 Roles
 
-Adil Vellappillil Biju - Scrum Master
-Shubhi Verma - Developer #1
-Elyssa Waite-Ulett - Developer #2
-Benjamin Walker - Tester #1
-Rafael Velecela - Tester #2
+Rafael Velecela - Scrum Master
+Adil Vellappillil Biju - Developer #1
+Shubhi Verma - Developer #2
+Elyssa Waite-Ulett - Tester #1
+Benjamin Walker - Tester #2
+
