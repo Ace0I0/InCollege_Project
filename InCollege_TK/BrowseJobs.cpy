@@ -17,6 +17,8 @@
                PERFORM WRITE-OUTPUT
                MOVE "5. View Saved Jobs" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
+               MOVE "6. View My Applications" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                PERFORM READ-NEXT-INPUT
@@ -36,6 +38,8 @@
                            PERFORM SAVE-A-JOB
                        WHEN "5"
                            PERFORM VIEW-SAVED-JOBS
+                       WHEN "6"
+                           PERFORM VIEW-MY-APPLICATIONS
                        WHEN OTHER
                            PERFORM HANDLE-INVALID-JOB-MENU
                    END-EVALUATE
