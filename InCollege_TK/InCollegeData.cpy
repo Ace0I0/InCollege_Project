@@ -222,3 +222,4 @@
                    15  SEARCH-EDU-DEGREE      PIC X(250).
                    15  SEARCH-EDU-UNIVERSITY  PIC X(250).
                    15  SEARCH-EDU-YEARS       PIC X(250).
+                   
