@@ -1793,4 +1793,5 @@
            COPY "Jobs.cpy".
            COPY "BrowseJobs.cpy".
            COPY "ApplyJob.cpy".
+           COPY "ViewApplications.cpy".
            COPY "SavedJobs.cpy".
