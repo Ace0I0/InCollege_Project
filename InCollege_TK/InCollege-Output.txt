@@ -25,5 +25,31 @@ Enter your choice:
 3. Back to Main Menu
 4. Save a Job
 5. View Saved Jobs
+6. View My Applications
 Enter your choice:
+2
+--- Available Job Listings ---
+000001. Data Scientist at X (Remote)
+000002. Data Scientist at X (Remote)
+-----------------------------
+Enter Job ID to view details, or 0 to go back:
+2
+--- Job Details ---
+Job ID: 000002
+Title: Data Scientist
+Description: Identify, acquire, clean, and structure large volumes of raw, structured, and unstructured data.
+Employer: X
+Location: Remote
+Salary: $31/hour
+-------------------
+1. Apply for this Job
+2. Back to Job List
+Enter your choice:
+1
+Your application for Data Scientist at X has been submitted.
+--- Available Job Listings ---
+000001. Data Scientist at X (Remote)
+000002. Data Scientist at X (Remote)
+-----------------------------
+Enter Job ID to view details, or 0 to go back:
 --- END_OF_PROGRAM_EXECUTION ---
