@@ -112,5 +112,3 @@
                    MOVE "Y" TO WS-MESSAGE-USER-FOUND
                END-IF
            END-PERFORM.
-
-      * TO-DO: Create view messages copybook 

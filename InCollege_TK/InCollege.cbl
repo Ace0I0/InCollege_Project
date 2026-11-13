@@ -836,9 +836,7 @@
                        WHEN "1"
                            PERFORM SEND-MESSAGE
                        WHEN "2"
-                           MOVE "Item under construction"
-                               TO OUTPUT-MESSAGE
-                           PERFORM WRITE-OUTPUT
+                           PERFORM VIEW-MY-MESSAGES
                        WHEN "3"
                            CONTINUE
                        WHEN OTHER
@@ -1842,3 +1840,4 @@
            COPY "ViewApplications.cpy".
            COPY "SavedJobs.cpy".
            COPY "SendMessage.cpy".
+           COPY "ViewMessages.cpy".
