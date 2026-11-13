@@ -4,7 +4,7 @@
        01  INPUT-RECORD             PIC X(250).
 
        FD  OUTPUT-FILE.
-       01  OUTPUT-RECORD            PIC X(300).
+       01  OUTPUT-RECORD            PIC X(400).
 
        FD  ACCOUNT-FILE.
        01  ACCOUNT-RECORD.
@@ -39,7 +39,19 @@
        01  APPLICATION-RECORD.
            05  APPLICATION-JOB-ID   PIC 9(6).
 
+       FD  MESSAGE-FILE.
+       01  MESSAGE-RECORD.
+           05  MESSAGE-SENDER       PIC X(20).
+           05  MESSAGE-RECIPIENT    PIC X(20).
+           05  MESSAGE-TIMESTAMP    PIC X(21).
+           05  MESSAGE-SEPARATOR    PIC X.
+           05  MESSAGE-CONTENT      PIC X(200).
+
        WORKING-STORAGE SECTION.
+
+       01  MESSAGE-FILE-STATUS      PIC XX.
+       01  WS-MESSAGE-RECIPIENT     PIC X(20).
+       01  WS-MESSAGE-CONNECTED     PIC X.
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
@@ -104,6 +116,8 @@
        01  APPLICATION-COUNT        PIC 99 VALUE 0.
        01  WS-APPLICATION-IDX       PIC 99.
        01  WS-APPLICATION-FOUND     PIC X VALUE "N".
+       01  WS-REPORT-IDX            PIC 99 VALUE 0.
+       01  WS-REPORT-TOTAL          PIC Z9.
        01  APPLICATION-TABLE.
            05  T-APPLICATION-JOB-ID OCCURS 50 TIMES PIC 9(6).
 
@@ -113,9 +127,10 @@
        01  USERNAME-TAKEN           PIC X VALUE "N".
        01  PASSWORD-OK              PIC X VALUE "N".
 
-       01  OUTPUT-MESSAGE           PIC X(300).
+       01  OUTPUT-MESSAGE           PIC X(400).
        01  INPUT-LINE               PIC X(250).
        01  MENU-CHOICE              PIC X(20).
+       01  WS-MESSAGES-MENU-CHOICE   PIC X(20).
        01  WS-SEARCH-MENU-CHOICE    PIC X(20).
        01  WS-PROFILE-MENU-CHOICE   PIC X(20).
        01  WS-SEND-CHOICE           PIC X(20).
@@ -222,3 +237,4 @@
                    15  SEARCH-EDU-DEGREE      PIC X(250).
                    15  SEARCH-EDU-UNIVERSITY  PIC X(250).
                    15  SEARCH-EDU-YEARS       PIC X(250).
+                   

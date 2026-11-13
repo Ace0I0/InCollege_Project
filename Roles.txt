@@ -1,11 +1,11 @@
 CEN4020 - Team Kansas
-Epic #6: Job/Internship Postings - Basic Functionality
+Epic #6: Browse & Applying to Job/Internships (with Report Enhancement)
 
-Week 6 Roles
+Week 7 Roles
 
-Rafael Velecela - Scrum Master
-Adil Vellappillil Biju - Developer #1
-Shubhi Verma - Developer #2
-Elyssa Waite-Ulett - Tester #1
-Benjamin Walker - Tester #2
+Benjamin Walker - Scrum Master
+Rafael Velecela - Developer #1
+Adil Vellappillil Biju -  Developer #2
+Shubhi Verma - Tester #1
+Elyssa Waite-Ulett - Tester #2
 

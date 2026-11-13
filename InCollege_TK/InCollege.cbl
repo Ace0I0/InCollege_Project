@@ -46,6 +46,11 @@
                ORGANIZATION IS LINE SEQUENTIAL
                FILE STATUS IS APPLICATION-FILE-STATUS.
 
+           SELECT OPTIONAL MESSAGE-FILE
+               ASSIGN TO "messages.dat"
+               ORGANIZATION IS LINE SEQUENTIAL
+               FILE STATUS IS MESSAGE-FILE-STATUS.
+
        DATA DIVISION.
            COPY "InCollegeData.cpy".
 
@@ -764,6 +769,8 @@
                PERFORM WRITE-OUTPUT
                MOVE "8. Logout" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
+               MOVE "9. Messages" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
                MOVE "Enter your choice:" TO OUTPUT-MESSAGE
                PERFORM WRITE-OUTPUT
                PERFORM READ-NEXT-INPUT
@@ -795,6 +802,45 @@
                        WHEN "8"
                            PERFORM SAVE-SAVED-JOBS
                            MOVE "Y" TO PROGRAM-DONE
+                       WHEN "9"
+                           PERFORM MESSAGES-MENU
+                       WHEN OTHER
+                           MOVE "Invalid choice, please try again."
+                               TO OUTPUT-MESSAGE
+                           PERFORM WRITE-OUTPUT
+                   END-EVALUATE
+               END-IF
+           END-PERFORM.
+
+      * SCRUM-290 | Epic 8: Added logged-in Messages option and submenu
+      * with sending, a viewing placeholder, and main menu return.
+       MESSAGES-MENU.
+           MOVE SPACES TO WS-MESSAGES-MENU-CHOICE
+           PERFORM UNTIL PROGRAM-DONE = "Y"
+               OR WS-MESSAGES-MENU-CHOICE = "3"
+               MOVE "--- Messages Menu ---" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "1. Send a New Message" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "2. View My Messages" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "3. Back to Main Menu" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               MOVE "Enter your choice:" TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               PERFORM READ-NEXT-INPUT
+               IF PROGRAM-DONE NOT = "Y"
+                   MOVE FUNCTION TRIM(INPUT-LINE TRAILING)
+                       TO WS-MESSAGES-MENU-CHOICE
+                   EVALUATE WS-MESSAGES-MENU-CHOICE
+                       WHEN "1"
+                           PERFORM SEND-MESSAGE
+                       WHEN "2"
+                           MOVE "Item under construction"
+                               TO OUTPUT-MESSAGE
+                           PERFORM WRITE-OUTPUT
+                       WHEN "3"
+                           CONTINUE
                        WHEN OTHER
                            MOVE "Invalid choice, please try again."
                                TO OUTPUT-MESSAGE
@@ -1793,4 +1839,6 @@
            COPY "Jobs.cpy".
            COPY "BrowseJobs.cpy".
            COPY "ApplyJob.cpy".
+           COPY "ViewApplications.cpy".
            COPY "SavedJobs.cpy".
+           COPY "SendMessage.cpy".
