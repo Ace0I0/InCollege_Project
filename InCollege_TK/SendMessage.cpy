@@ -1,5 +1,7 @@
       * SCRUM-287, SCRUM-288 / Epic 8: Validate connected recipients,
       * capture up to 200 characters, and report the save result.
+      * Recipient usernames are compared with persistent accounts
+      * before connection validation.
        SEND-MESSAGE.
            MOVE "Enter recipient's username (must be a connection):"
                TO OUTPUT-MESSAGE
@@ -7,23 +9,32 @@
            PERFORM READ-NEXT-INPUT
            IF PROGRAM-DONE = "Y" EXIT PARAGRAPH END-IF
            MOVE "N" TO WS-MESSAGE-CONNECTED
+           MOVE "N" TO WS-MESSAGE-USER-FOUND
            IF FUNCTION LENGTH(FUNCTION TRIM(
                INPUT-LINE TRAILING)) <= 20
                AND INPUT-LINE NOT = SPACES
                MOVE INPUT-LINE TO WS-MESSAGE-RECIPIENT
-      * Loop through the connection table to see if the recipient 
-      * is connected to the sender.
-               PERFORM VARYING WS-CONN-IDX FROM 1 BY 1
-                   UNTIL WS-CONN-IDX > CONNECTION-COUNT
-                   OR WS-MESSAGE-CONNECTED = "Y"
-                   IF T-CONN-STATUS(WS-CONN-IDX) = "C"
-                       PERFORM IDENTIFY-NETWORK-PEER
-                       IF WS-PEER-USERNAME = WS-MESSAGE-RECIPIENT
-                           MOVE "Y" TO WS-MESSAGE-CONNECTED
-                       END-IF
-                   END-IF
-               END-PERFORM
+               PERFORM COMPARE-STORED-USERNAME
            END-IF
+      * Reject a recipient missing from account storage.
+           IF WS-MESSAGE-USER-FOUND NOT = "Y"
+               MOVE "Username does not exist."
+                   TO OUTPUT-MESSAGE
+               PERFORM WRITE-OUTPUT
+               EXIT PARAGRAPH
+           END-IF
+      * Loop through the connection table to see if the recipient
+      * is connected to the sender.
+           PERFORM VARYING WS-CONN-IDX FROM 1 BY 1
+               UNTIL WS-CONN-IDX > CONNECTION-COUNT
+               OR WS-MESSAGE-CONNECTED = "Y"
+               IF T-CONN-STATUS(WS-CONN-IDX) = "C"
+                   PERFORM IDENTIFY-NETWORK-PEER
+                   IF WS-PEER-USERNAME = WS-MESSAGE-RECIPIENT
+                       MOVE "Y" TO WS-MESSAGE-CONNECTED
+                   END-IF
+               END-IF
+           END-PERFORM
       * Non-connected users cannot send messages to each other.
            IF WS-MESSAGE-CONNECTED NOT = "Y"
                MOVE "You can only message users you are connected with."
@@ -90,8 +101,16 @@
            END-IF
            PERFORM WRITE-OUTPUT.
 
-      * TO-DO: Create view messages copybook
-      * Produce an error message is username does not exist in
-      * Persistant storage.
-      * Develop a COBOL routine to compare user input against
-      * existing names in persistant storage. 
+       COMPARE-STORED-USERNAME.
+      * Compare the entered username with accounts loaded
+      * from persistent storage.
+           PERFORM VARYING IDX FROM 1 BY 1
+               UNTIL IDX > ACCOUNT-COUNT
+               OR WS-MESSAGE-USER-FOUND = "Y"
+               IF FUNCTION TRIM(T-USERNAME(IDX) TRAILING) =
+                  FUNCTION TRIM(WS-MESSAGE-RECIPIENT TRAILING)
+                   MOVE "Y" TO WS-MESSAGE-USER-FOUND
+               END-IF
+           END-PERFORM.
+
+      * TO-DO: Create view messages copybook 
