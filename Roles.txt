@@ -1,10 +1,11 @@
 CEN4020 - Team Kansas
-Epic #6: Browse & Applying to Job/Internships (with Report Enhancement)
+Epic #9: Basic Messaging System - Part 2 (View Messages)
 
-Week 7 Roles
+Week 9 Roles
 
-Elyssa Waite-Ulett - Scrum Master
-Benjamin Walker - Developer #1
-Rafael Velecela - Developer #2
-Adil Vellappillil Biju - Tester #1
-Shubhi Verma - Tester #2
+Shubhi Verma - Scrum Master
+Elyssa Waite-Ulett - Developer #1
+Benjamin Walker - Developer #2
+Rafael Velecela - Tester #1
+Adil Vellappillil Biju - Tester #2
+

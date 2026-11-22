@@ -4,11 +4,11 @@ Create New Account
 Enter your choice:
 1
 Please enter your username:
-ElyssaWaite
+DavidMiller
 Please enter your password:
-Get!good546
+David123!
 You have successfully logged in.
-Welcome, ElyssaWaite!
+Welcome, DavidMiller!
 1. Search for a job
 2. Find someone you know
 3. Learn a new skill
@@ -19,38 +19,117 @@ Welcome, ElyssaWaite!
 8. Logout
 9. Messages
 Enter your choice:
-1
---- Job Search/Internship Menu ---
-1. Post a Job/Internship
-2. Browse Jobs/Internships
+9
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
 3. Back to Main Menu
-4. Save a Job
-5. View Saved Jobs
-6. View My Applications
 Enter your choice:
 2
---- Available Job Listings ---
-000001. Data Scientist at X (Remote)
-000002. Data Scientist at X (Remote)
------------------------------
-Enter Job ID to view details, or 0 to go back:
-2
---- Job Details ---
-Job ID: 000002
-Title: Data Scientist
-Description: Identify, acquire, clean, and structure large volumes of raw, structured, and unstructured data.
-Employer: X
-Location: Remote
-Salary: $31/hour
--------------------
-1. Apply for this Job
-2. Back to Job List
+--- Your Messages ---
+From: ElyssaWaite
+Sent: 2026-11-16 01:18
+Message: SCRUM313: This message must remain after the application restarts.
+-----------------------
+From: ElyssaWaite
+Sent: 2026-11-16 01:22
+Message: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+-----------------------
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
 Enter your choice:
 1
-You have already applied for this job.
---- Available Job Listings ---
-000001. Data Scientist at X (Remote)
-000002. Data Scientist at X (Remote)
------------------------------
-Enter Job ID to view details, or 0 to go back:
+Enter recipient's username (must be a connection):
+ElyssaWaite
+Enter your message (max 200 chars):
+Test Message
+Message sent to ElyssaWaite successfully!
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+2
+--- Your Messages ---
+From: ElyssaWaite
+Sent: 2026-11-16 01:18
+Message: SCRUM313: This message must remain after the application restarts.
+-----------------------
+From: ElyssaWaite
+Sent: 2026-11-16 01:22
+Message: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+-----------------------
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+7
+Invalid choice, please try again.
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+2
+--- Your Messages ---
+From: ElyssaWaite
+Sent: 2026-11-16 01:18
+Message: SCRUM313: This message must remain after the application restarts.
+-----------------------
+From: ElyssaWaite
+Sent: 2026-11-16 01:22
+Message: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+-----------------------
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+3
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+9. Messages
+Enter your choice:
+9
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+2
+--- Your Messages ---
+From: ElyssaWaite
+Sent: 2026-11-16 01:18
+Message: SCRUM313: This message must remain after the application restarts.
+-----------------------
+From: ElyssaWaite
+Sent: 2026-11-16 01:22
+Message: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+-----------------------
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+3
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+9. Messages
+Enter your choice:
+8
 --- END_OF_PROGRAM_EXECUTION ---
