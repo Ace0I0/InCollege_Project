@@ -39,7 +39,20 @@
        01  APPLICATION-RECORD.
            05  APPLICATION-JOB-ID   PIC 9(6).
 
+       FD  MESSAGE-FILE.
+       01  MESSAGE-RECORD.
+           05  MESSAGE-SENDER       PIC X(20).
+           05  MESSAGE-RECIPIENT    PIC X(20).
+           05  MESSAGE-TIMESTAMP    PIC X(21).
+           05  MESSAGE-SEPARATOR    PIC X.
+           05  MESSAGE-CONTENT      PIC X(200).
+
        WORKING-STORAGE SECTION.
+
+       01  MESSAGE-FILE-STATUS      PIC XX.
+       01  WS-MESSAGE-RECIPIENT     PIC X(20).
+       01  WS-MESSAGE-CONNECTED     PIC X.
+       01  WS-MESSAGE-USER-FOUND    PIC X.
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
@@ -118,6 +131,7 @@
        01  OUTPUT-MESSAGE           PIC X(400).
        01  INPUT-LINE               PIC X(250).
        01  MENU-CHOICE              PIC X(20).
+       01  WS-MESSAGES-MENU-CHOICE   PIC X(20).
        01  WS-SEARCH-MENU-CHOICE    PIC X(20).
        01  WS-PROFILE-MENU-CHOICE   PIC X(20).
        01  WS-SEND-CHOICE           PIC X(20).

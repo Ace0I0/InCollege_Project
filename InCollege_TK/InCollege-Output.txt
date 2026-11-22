@@ -17,6 +17,7 @@ Welcome, ElyssaWaite!
 6. View Connection Requests
 7. View My Network
 8. Logout
+9. Messages
 Enter your choice:
 1
 --- Job Search/Internship Menu ---
@@ -46,7 +47,7 @@ Salary: $31/hour
 2. Back to Job List
 Enter your choice:
 1
-Your application for Data Scientist at X has been submitted.
+You have already applied for this job.
 --- Available Job Listings ---
 000001. Data Scientist at X (Remote)
 000002. Data Scientist at X (Remote)
