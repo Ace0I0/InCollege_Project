@@ -1,0 +1,62 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+1
+Please enter your username:
+MichaelCarter
+Please enter your password:
+Mike123!
+You have successfully logged in.
+Welcome, MichaelCarter!
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+9. Messages
+Enter your choice:
+9
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+𓀀𓂀𓆣 ☥ ※ ∞ Ж 漢 🛸 `~!@#$%^&*(){}[]|\:;'"<>?/
+Invalid choice, please try again.
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+2
+--- Your Messages ---
+From: ProfileTest1
+Sent: 2026-11-16 01:05
+Message: SCRUM308: Hello Michael, this is a private message test.
+-----------------------
+From: DavidMiller
+Sent: 2026-11-22 21:15
+Message: EPIC9-315: This is a message from DavidMiller.
+-----------------------
+--- Messages Menu ---
+1. Send a New Message
+2. View My Messages
+3. Back to Main Menu
+Enter your choice:
+3
+1. Search for a job
+2. Find someone you know
+3. Learn a new skill
+4. View My Profile
+5. Edit My Profile
+6. View Connection Requests
+7. View My Network
+8. Logout
+9. Messages
+Enter your choice:
+8
+--- END_OF_PROGRAM_EXECUTION ---
