@@ -53,6 +53,8 @@
        01  WS-MESSAGE-RECIPIENT     PIC X(20).
        01  WS-MESSAGE-CONNECTED     PIC X.
        01  WS-MESSAGE-USER-FOUND    PIC X.
+       01  WS-VIEW-MSG-COUNT        PIC 9(4) VALUE 0.
+       01  WS-VIEW-MSG-EOF          PIC X VALUE "N".
 
        01  INPUT-FILE-STATUS        PIC XX.
        01  OUTPUT-FILE-STATUS       PIC XX.
